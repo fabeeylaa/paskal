@@ -123,7 +123,7 @@ export default function App() {
   );
 
   return (
-    <div className="paper-sheet min-h-screen bg-[#F4ECDC] text-[#0F1A2A]">
+    <div className="min-h-screen bg-[#F4F1E6] text-[#14161C]">
       <Header
         currentRoute={route}
         collectedCount={state.stamps.length}

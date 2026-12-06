@@ -15,22 +15,21 @@ const ROMAN_NUMERALS: Record<string, string> = {
 };
 
 /**
- * Builds a vintage postmark-style Leaflet divIcon distinguishing visited (brick red sealed)
- * vs unvisited (deep ink-navy dashed ring) and currently selected states.
+ * Builds a flat vector-style Leaflet divIcon with orange accent for visited/unvisited markers.
  */
 export function createDestinationMarkerIcon(
   destination: Destination,
   visited: boolean,
   isSelected: boolean
 ): L.DivIcon {
-  const ringColor = visited ? '#9E2A2B' : '#1E324F';
-  const fillBg = visited ? '#9E2A2B' : '#F4ECDC';
-  const textColor = visited ? '#F4ECDC' : '#0F1A2A';
-  const size = isSelected ? 46 : 38;
+  const ringColor = visited ? '#F07F1F' : '#6B7280';
+  const fillBg = visited ? '#FFFFFF' : '#FFFFFF';
+  const textColor = visited ? '#F07F1F' : '#6B7280';
+  const size = isSelected ? 44 : 36;
   const roman = ROMAN_NUMERALS[destination.id] ?? '•';
   const scaleShadow = isSelected
-    ? 'box-shadow: 0 4px 12px rgba(15, 26, 42, 0.34); transform: scale(1.06);'
-    : 'box-shadow: 0 2px 7px rgba(15, 26, 42, 0.22);';
+    ? 'box-shadow: 0 4px 12px rgba(240, 127, 31, 0.4); transform: scale(1.08);'
+    : 'box-shadow: 0 2px 6px rgba(20, 22, 28, 0.18);';
 
   const html = `
     <div style="
@@ -38,23 +37,21 @@ export function createDestinationMarkerIcon(
       height: ${size}px;
       border-radius: 9999px;
       background: ${fillBg};
-      border: 2px ${visited ? 'solid' : 'dashed'} ${ringColor};
+      border: 2px solid ${ringColor};
       color: ${textColor};
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      font-family: 'Fraunces', Georgia, serif;
-      font-weight: 600;
-      font-size: ${isSelected ? 12 : 11}px;
+      font-family: 'Nunito', system-ui, sans-serif;
+      font-weight: 800;
+      font-size: ${isSelected ? 13 : 11}px;
       line-height: 1;
       transition: transform 140ms ease;
       ${scaleShadow}
     ">
       <span>${roman}</span>
-      <span style="font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 7.5px; letter-spacing: 0.08em; margin-top: 2px; opacity: 0.9;">${
-        visited ? 'SAH' : 'CAP'
-      }</span>
+      <span style="font-family: 'Nunito', system-ui, sans-serif; font-size: 8px; letter-spacing: 0.08em; margin-top: 2px; font-weight: 600;">${visited ? 'SAH' : 'CAP'}</span>
     </div>
   `;
 
@@ -69,19 +66,19 @@ export function createDestinationMarkerIcon(
 export function createUserLocationIcon(): L.DivIcon {
   const html = `
     <div style="
-      width: 22px;
-      height: 22px;
+      width: 24px;
+      height: 24px;
       border-radius: 9999px;
-      background: #0F1A2A;
-      border: 3px solid #F4ECDC;
-      box-shadow: 0 2px 8px rgba(15, 26, 42, 0.4);
+      background: #F07F1F;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 8px rgba(240, 127, 31, 0.5);
     "></div>
   `;
 
   return L.divIcon({
     html,
     className: 'paskal-user-marker',
-    iconSize: [22, 22],
-    iconAnchor: [11, 11],
+    iconSize: [24, 24],
+    iconAnchor: [12, 12],
   });
 }

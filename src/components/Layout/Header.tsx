@@ -1,6 +1,5 @@
 import { AppRoute } from '../../types/paskal';
 import { useBrandFontReady } from '../../hooks/useBrandFontReady';
-import { InkCheckNibIcon } from '../InkIcons';
 
 interface HeaderProps {
   currentRoute: AppRoute;
@@ -11,10 +10,10 @@ interface HeaderProps {
 }
 
 const NAV_ITEMS: Array<{ route: AppRoute; label: string }> = [
-  { route: 'passport', label: 'Paspor' },
-  { route: 'explore', label: 'Jelajah' },
-  { route: 'collections', label: 'Koleksi' },
-  { route: 'journal', label: 'Jurnal' },
+  { route: 'passport', label: 'Beranda' },
+  { route: 'explore', label: 'Rute' },
+  { route: 'collections', label: 'Lencana' },
+  { route: 'journal', label: 'Catatan' },
   { route: 'profile', label: 'Profil' },
 ];
 
@@ -29,19 +28,19 @@ export function Header({
   const brandFontReady = useBrandFontReady();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#1E324F]/25 bg-[#F4ECDC]/95">
-      <div className="mx-auto flex h-15 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6">
-        {/* Zone 1: Stacked Editorial Brand Lockup (no separator) */}
+    <header className="sticky top-0 z-40 border-b border-[#E5E7EB] bg-[#FFFFFF]/95 backdrop-blur-sm">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6">
+        {/* Logo */}
         <button
           type="button"
           onClick={() => onNavigate('passport')}
           className="group flex shrink-0 flex-col items-start text-left whitespace-nowrap"
         >
-          <span className="text-[9px] font-semibold uppercase leading-none tracking-[0.22em] text-[#9E2A2B]">
+          <span className="text-[9px] font-semibold uppercase leading-none tracking-[0.22em] text-[#F07F1F]">
             PASPOR LOKAL
           </span>
           <span
-            className={`mt-0.5 font-brand text-[18px] font-semibold leading-none tracking-[0.03em] text-[#0F1A2A] transition-opacity group-hover:text-[#9E2A2B] ${
+            className={`mt-0.5 font-brand text-[20px] font-bold leading-none tracking-[0.03em] text-[#14161C] transition-colors group-hover:text-[#F07F1F] ${
               brandFontReady ? 'opacity-100' : 'opacity-0'
             }`}
           >
@@ -49,8 +48,8 @@ export function Header({
           </span>
         </button>
 
-        {/* Zone 2: Desktop Editorial Navigation Links */}
-        <nav aria-label="Navigasi utama" className="hidden items-center gap-7 md:flex">
+        {/* Desktop Navigation */}
+        <nav aria-label="Navigasi utama" className="hidden items-center gap-1 md:flex">
           {NAV_ITEMS.map(({ route, label }) => {
             const isActive = activeNav === route;
             return (
@@ -59,43 +58,34 @@ export function Header({
                 type="button"
                 onClick={() => onNavigate(route)}
                 aria-current={isActive ? 'page' : undefined}
-                className={`relative inline-flex shrink-0 items-center gap-1 py-1.5 text-sm tracking-[0.02em] transition-colors whitespace-nowrap ${
+                className={`relative inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-medium transition-colors whitespace-nowrap ${
                   isActive
-                    ? 'font-semibold text-[#9E2A2B]'
-                    : 'font-normal text-[#1E324F] hover:text-[#0F1A2A]'
+                    ? 'bg-[#F07F1F]/10 text-[#F07F1F]'
+                    : 'text-[#6B7280] hover:text-[#14161C] hover:bg-[#F9FAFB]'
                 }`}
               >
                 <span>{label}</span>
                 {isActive && (
-                  <>
-                    <InkCheckNibIcon className="h-3 w-3 text-[#9E2A2B]" />
-                    <span className="absolute right-0 bottom-0 left-0 h-[1.5px] bg-[#9E2A2B]" />
-                  </>
+                  <span className="absolute bottom-1 h-1 w-1 rounded-full bg-[#F07F1F]" />
                 )}
               </button>
             );
           })}
         </nav>
 
-        {/* Zone 3: Perforated Ticket Stub Counter */}
-        <div className="flex shrink-0 items-center">
-          <button
-            type="button"
-            onClick={() => onNavigate('explore')}
-            className="flex min-h-[40px] shrink-0 items-center gap-2 border border-dashed border-[#1E324F]/45 bg-[#EAE0CC]/75 px-3 py-1.5 text-xs font-medium text-[#0F1A2A] transition-colors hover:border-[#9E2A2B] hover:text-[#9E2A2B] whitespace-nowrap"
-          >
-            <span className="font-semibold text-[#9E2A2B] tabular-nums">
-              {collectedCount} dari {totalCount} Cap
+        {/* Progress Counter */}
+        <div className="flex shrink-0 items-center gap-2">
+          <div className="rounded-full bg-[#F9FAFB] px-3 py-1.5 text-xs font-medium text-[#6B7280]">
+            <span className="font-semibold text-[#F07F1F] tabular-nums">
+              {collectedCount}
+            </span>{' '}
+            dari {totalCount} Cap
+          </div>
+          {demoMode && (
+            <span className="rounded-full bg-[#F07F1F] px-2.5 py-0.5 text-[10px] font-bold text-white uppercase tracking-wider">
+              Demo
             </span>
-            {demoMode && (
-              <>
-                <span aria-hidden="true" className="text-[#1E324F]/40">
-                  |
-                </span>
-                <span className="font-hand text-base leading-none text-[#1E324F]">Mode Demo</span>
-              </>
-            )}
-          </button>
+          )}
         </div>
       </div>
     </header>

@@ -2,7 +2,7 @@ import { CollectedStamp, Destination, JournalEntry } from '../types/paskal';
 import { formatIndonesianDateTime } from '../utils/stampHelpers';
 import { PassportStamp } from '../components/Passport/PassportStamp';
 import { StampProgressStrip } from '../components/Paper/StampProgressStrip';
-import { InkArrowIcon, InkCompassRoseIcon, InkJournalNibIcon } from '../components/InkIcons';
+import { InkArrowIcon, InkCompassRoseIcon } from '../components/InkIcons';
 
 interface JournalPageProps {
   destinations: Destination[];
@@ -23,108 +23,96 @@ export function JournalPage({
   const stampMap = new Map(stamps.map((s) => [s.destinationId, s]));
 
   return (
-    <div className="mx-auto max-w-5xl px-4 pt-6 pb-24 sm:px-6 md:pb-14">
-      {/* Masthead & 10-Slot Stamp Strip */}
-      <div className="border-b border-[#1E324F]/25 pb-5">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#9E2A2B]">
-          Arsip Catatan Perjalanan
+    <div className="mx-auto max-w-6xl px-4 pt-6 pb-24 sm:px-6 md:pb-14">
+      {/* Header */}
+      <div className="mb-6">
+        <h1 className="font-brand text-2xl font-bold text-[#14161C] sm:text-3xl">Catatan Perjalanan</h1>
+        <p className="mt-1 text-sm text-[#6B7280]">
+          {stamps.length} dari {destinations.length} tempat disinggahi
         </p>
-        <div className="mt-1 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-          <h1 className="font-editorial text-2xl font-semibold text-[#0F1A2A] sm:text-3xl">
-            Catatan Perjalanan Jakarta
-          </h1>
-          <p className="font-hand text-xl text-[#9E2A2B]">
-            {stamps.length} dari {destinations.length} tempat disinggahi
-          </p>
-        </div>
-
-        <div className="mt-5">
-          <StampProgressStrip
-            destinations={destinations}
-            stamps={stamps}
-            onSelectDestination={onSelectDestination}
-          />
-        </div>
       </div>
 
-      {/* Empty State: Open Blank Notebook Sheet */}
+      {/* Progress Strip */}
+      <div className="mb-6">
+        <StampProgressStrip
+          destinations={destinations}
+          stamps={stamps}
+          onSelectDestination={onSelectDestination}
+        />
+      </div>
+
+      {/* Empty State */}
       {journal.length === 0 ? (
-        <div className="paper-sheet-aged paper-ruled mt-8 border border-[#1E324F]/30 px-6 py-12 text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-dashed border-[#9E2A2B]/65 bg-[#F4ECDC] text-[#9E2A2B]">
-            <InkJournalNibIcon className="h-6 w-6" />
+        <div className="card-soft p-8 text-center border border-[#E5E7EB]">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#F07F1F]/10 text-[#F07F1F] mb-4">
+            <svg className="h-8 w-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+            </svg>
           </div>
-          <h2 className="mt-4 font-editorial text-2xl font-semibold text-[#0F1A2A]">
-            Lembar Catatan Masih Kosong
-          </h2>
-          <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-[#1E324F]">
-            Setiap destinasi yang Anda datangi dan cap akan tercatat rapi di buku catatan ini
-            lengkap dengan tanggal, waktu, dan potongan ceritanya.
+          <h2 className="font-bold text-[#14161C] text-xl mb-2">Catatan Masih Kosong</h2>
+          <p className="text-sm text-[#6B7280] max-w-md mx-auto mb-6">
+            Setiap destinasi yang Anda datangi akan muncul di sini dengan catatan, tanggal, dan cerita perjalanan Anda.
           </p>
           <button
             type="button"
             onClick={onGoToExplore}
-            className="mt-6 inline-flex min-h-[44px] items-center gap-2 border border-[#9E2A2B] bg-[#9E2A2B] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.06em] text-[#F4ECDC] transition-colors hover:bg-[#7A1F20]"
+            className="pill-btn pill-btn-primary"
           >
             <InkCompassRoseIcon className="h-4 w-4" />
-            <span>Buka Peta Kota</span>
+            <span>Buka Peta</span>
           </button>
         </div>
       ) : (
-        /* Scrapbook Timeline Entries */
-        <ol className="mt-7 space-y-5">
+        /* Journal Entries */
+        <div className="space-y-4">
           {journal.map((entry, idx) => {
             const dest = destMap.get(entry.destinationId);
             const stamp = stampMap.get(entry.destinationId);
             if (!dest) return null;
-            const tiltClass = idx % 2 === 0 ? 'sm:-rotate-[0.35deg]' : 'sm:rotate-[0.45deg]';
 
             return (
-              <li
+              <div
                 key={entry.id}
-                className={`paper-sheet paper-ruled flex flex-col gap-5 border border-[#1E324F]/30 p-5 sm:flex-row sm:items-center sm:justify-between ${tiltClass}`}
+                className="card-smooth overflow-hidden border border-[#E5E7EB]"
               >
-                <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center gap-2 text-xs text-[#1E324F]">
-                    <span className="font-hand text-lg font-medium text-[#9E2A2B]">
+                <div className="p-5">
+                  <div className="flex items-center gap-2 mb-2 text-xs text-[#6B7280]">
+                    <span className="font-semibold text-[#F07F1F]">
                       Catatan No. {String(journal.length - idx).padStart(2, '0')}
                     </span>
-                    <span aria-hidden="true">·</span>
+                    <span>•</span>
                     <span>Hal. {dest.pageNumber ?? 2}</span>
-                    <span aria-hidden="true">·</span>
+                    <span>•</span>
                     <span>{formatIndonesianDateTime(entry.visitedAt)}</span>
-                    <span aria-hidden="true">·</span>
-                    <span>{entry.verifiedViaDemo ? 'Mode Demo' : 'Verifikasi GPS'}</span>
+                    <span>•</span>
+                    <span>{entry.verifiedViaDemo ? 'Mode Demo' : 'GPS'}</span>
                   </div>
 
-                  <h2 className="mt-1 font-editorial text-xl font-semibold text-[#0F1A2A]">
-                    {dest.name}
-                  </h2>
-                  <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-[#1E324F]">
-                    {dest.shortSubtitle} {dest.locationDescription}
-                  </p>
+                  <h2 className="font-bold text-[#14161C] text-xl mb-2">{dest.name}</h2>
+                  <p className="text-sm text-[#6B7280] mb-3">{dest.shortSubtitle}</p>
                   {dest.marginNote && (
-                    <p className="mt-1.5 font-hand text-base text-[#9E2A2B]">
-                      “{dest.marginNote}”
-                    </p>
+                    <p className="font-medium text-[#F07F1F] text-sm mb-3">"{dest.marginNote}"</p>
                   )}
 
-                  <button
-                    type="button"
-                    onClick={() => onSelectDestination(dest.id)}
-                    className="mt-3 inline-flex items-center gap-1.5 border-b border-[#9E2A2B] pb-0.5 text-xs font-semibold text-[#9E2A2B] hover:text-[#7A1F20]"
-                  >
-                    <span>Buka Lembar Destinasi</span>
-                    <InkArrowIcon className="h-3.5 w-3.5" />
-                  </button>
-                </div>
+                  <div className="flex items-center justify-between">
+                    <button
+                      type="button"
+                      onClick={() => onSelectDestination(dest.id)}
+                      className="pill-btn pill-btn-outline"
+                    >
+                      <span>Lihat Detail</span>
+                      <InkArrowIcon className="h-3.5 w-3.5" />
+                    </button>
 
-                <div className="flex shrink-0 items-center justify-center border border-dashed border-[#1E324F]/30 bg-[#F4ECDC] p-2 sm:rotate-[2deg]">
-                  <PassportStamp destination={dest} collected={stamp} size={110} />
+                    <div className="h-16 w-16">
+                      <PassportStamp destination={dest} collected={stamp} size={64} />
+                    </div>
+                  </div>
                 </div>
-              </li>
+              </div>
             );
           })}
-        </ol>
+        </div>
       )}
     </div>
   );

@@ -62,42 +62,87 @@ export function HomePage({
   const featuredStamp = stampMap.get(featuredDest.id);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 pt-6 pb-24 sm:px-6 md:pb-14">
-      {/* Editorial Masthead */}
-      <header className="border-b border-[#1E324F]/25 pb-6">
-        <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+    <div className="mx-auto max-w-6xl px-4 pt-6 pb-24 sm:px-6 md:pb-14">
+      {/* Header: Lokasi, Bell, Profile */}
+      <header className="mb-6 flex flex-col gap-4">
+        <div className="flex items-center justify-between">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#9E2A2B]">
-              PASPOR LOKAL
-            </p>
-            <h1
-              className={`mt-1 font-brand text-[26px] font-semibold leading-tight tracking-[0.03em] text-[#0F1A2A] transition-opacity duration-150 sm:text-[32px] ${
-                brandFontReady ? 'opacity-100' : 'opacity-0'
-              }`}
-            >
-              PasKal
-            </h1>
-            <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#1E324F]">
-              Setiap tempat punya cerita. Setiap perjalanan punya cap. Sentuh sampul kulit di bawah
-              atau balik halamannya untuk meninjau catatan singgah Anda di Jakarta.
-            </p>
+            <h1 className="font-brand text-3xl font-bold text-[#14161C] sm:text-4xl">PasKal</h1>
+            <p className="mt-1 text-sm text-[#6B7280]">Setiap tempat punya cerita</p>
           </div>
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              className="flex h-10 w-10 items-center justify-center rounded-full bg-[#FFFFFF] text-[#6B7280] shadow-sm hover:text-[#F07F1F] hover:shadow-md hover:scale-105 transition-all"
+              aria-label="Notifikasi"
+            >
+              <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F07F1F] text-white shadow-sm hover:bg-[#D96B15] hover:shadow-md hover:scale-105 transition-all"
+              aria-label="Profil"
+            >
+              <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+              </svg>
+            </button>
+          </div>
+        </div>
 
-          <div className="lg:w-[430px]">
-            <StampProgressStrip
-              destinations={destinations}
-              stamps={stamps}
-              onSelectDestination={onSelectDestination}
-              compact
-            />
+        {/* Location & Search */}
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-2 rounded-full bg-[#FFFFFF] px-4 py-2 shadow-sm">
+            <span className="text-sm font-medium text-[#14161C]">Jakarta</span>
+            <svg className="h-4 w-4 text-[#6B7280]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+            </svg>
+          </div>
+          <button
+            type="button"
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F07F1F] text-white shadow-sm hover:bg-[#D96B15] hover:scale-105 transition-all"
+            aria-label="Filter"
+          >
+            <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
+            </svg>
+          </button>
+        </div>
+
+        {/* Search Bar */}
+        <div className="relative">
+          <input
+            type="text"
+            placeholder="Cari tempat, kuliner, atau landmark..."
+            className="w-full rounded-full border-0 border-b-2 border-[#E5E7EB] bg-[#FFFFFF] py-3 pl-4 pr-12 text-sm text-[#14161C] placeholder-[#9CA3AF] focus:border-[#F07F1F] focus:outline-none focus:ring-0 shadow-sm"
+          />
+          <svg className="absolute right-4 top-3.5 h-5 w-5 text-[#9CA3AF]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </div>
+
+        {/* Category Chips */}
+        <div className="mt-4 overflow-x-auto pb-2 scrollbar-hide">
+          <div className="flex gap-2">
+            {['Semua', 'Sejarah', 'Kuliner', 'Belanja', 'Budaya', 'Taman'].map((category) => (
+              <button
+                key={category}
+                type="button"
+                className="category-chip category-chip-default whitespace-nowrap"
+              >
+                {category}
+              </button>
+            ))}
           </div>
         </div>
       </header>
 
-      {/* Main 3D Interactive Passport Table */}
-      <section aria-label="Paspor Interaktif 3D" className="mt-6">
-        <div className="paper-sheet-aged relative overflow-hidden border border-[#1E324F]/30">
-          <div className="h-[380px] w-full sm:h-[455px] lg:h-[500px]">
+      {/* 3D Passport Section */}
+      <section aria-label="Paspor Interaktif 3D" className="mb-8">
+        <div className="card-soft relative overflow-hidden border border-[#E5E7EB]">
+          <div className="h-[320px] w-full sm:h-[400px] lg:h-[460px]">
             <PassportScene
               isOpen={isOpen}
               spreadIndex={spreadIndex}
@@ -110,39 +155,47 @@ export function HomePage({
             />
           </div>
 
-          {/* Handcrafted Document Control Strip */}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#1E324F]/25 bg-[#F4ECDC] px-4 py-3 sm:px-6">
+          {/* Control Strip */}
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E5E7EB] bg-[#FFFFFF] px-4 py-3">
             <div className="flex items-center gap-3">
               <button
                 type="button"
                 onClick={() => setIsOpen((prev) => !prev)}
-                className="inline-flex min-h-[44px] items-center gap-2 border border-[#0F1A2A] bg-[#0F1A2A] px-4 py-2 text-xs font-medium tracking-[0.04em] text-[#F4ECDC] transition-colors hover:border-[#9E2A2B] hover:bg-[#9E2A2B] whitespace-nowrap"
+                className="pill-btn pill-btn-primary"
               >
-                <InkPassportIcon className="h-4 w-4" />
-                <span>{isOpen ? 'Tutup Paspor' : 'Buka Paspor'}</span>
+                {isOpen ? (
+                  <>
+                    <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                    <span>Tutup</span>
+                  </>
+                ) : (
+                  <>
+                    <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 8h4l2 3h6l2-3h4" />
+                    </svg>
+                    <span>Buka</span>
+                  </>
+                )}
               </button>
-
-              {!isOpen && (
-                <span className="hidden font-hand text-base text-[#1E324F] sm:inline">
-                  sentuh sampul atau tombol untuk membuka lembaran
-                </span>
-              )}
             </div>
 
-            {isOpen ? (
+            {isOpen && (
               <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
                   onClick={() => setSpreadIndex((i) => Math.max(0, i - 1))}
                   disabled={spreadIndex === 0}
-                  aria-label="Halaman sebelumnya"
-                  className="inline-flex min-h-[42px] items-center gap-1 border border-[#1E324F]/35 bg-[#F4ECDC] px-3 py-2 text-xs font-medium text-[#0F1A2A] transition-colors hover:border-[#9E2A2B] hover:text-[#9E2A2B] disabled:cursor-not-allowed disabled:opacity-40 whitespace-nowrap"
+                  className="pill-btn pill-btn-outline disabled:opacity-50"
                 >
-                  <InkChevronIcon direction="left" className="h-3.5 w-3.5" />
+                  <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+                  </svg>
                   <span>Sebelumnya</span>
                 </button>
 
-                <span className="px-2 text-xs font-medium text-[#1E324F] whitespace-nowrap">
+                <span className="text-xs font-medium text-[#6B7280]">
                   {SPREAD_LABELS[spreadIndex]}
                 </span>
 
@@ -150,311 +203,136 @@ export function HomePage({
                   type="button"
                   onClick={() => setSpreadIndex((i) => Math.min(PASSPORT_TOTAL_SPREADS - 1, i + 1))}
                   disabled={spreadIndex === PASSPORT_TOTAL_SPREADS - 1}
-                  aria-label="Halaman berikutnya"
-                  className="inline-flex min-h-[42px] items-center gap-1 border border-[#1E324F]/35 bg-[#F4ECDC] px-3 py-2 text-xs font-medium text-[#0F1A2A] transition-colors hover:border-[#9E2A2B] hover:text-[#9E2A2B] disabled:cursor-not-allowed disabled:opacity-40 whitespace-nowrap"
+                  className="pill-btn pill-btn-outline disabled:opacity-50"
                 >
                   <span>Berikutnya</span>
-                  <InkChevronIcon direction="right" className="h-3.5 w-3.5" />
+                  <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                  </svg>
                 </button>
               </div>
-            ) : (
+            )}
+
+            {!isOpen && (
               <button
                 type="button"
                 onClick={onGoToExplore}
-                className="inline-flex min-h-[44px] items-center gap-2 border border-[#9E2A2B] bg-transparent px-4 py-2 text-xs font-semibold tracking-[0.04em] text-[#9E2A2B] transition-colors hover:bg-[#9E2A2B] hover:text-[#F4ECDC] whitespace-nowrap"
+                className="pill-btn pill-btn-primary"
               >
                 <InkCompassRoseIcon className="h-4 w-4" />
-                <span>Buka Peta Kota</span>
+                <span>Peta</span>
               </button>
             )}
           </div>
         </div>
       </section>
 
-      {/* Open Two-Page Passport Spread & Asymmetrical Memorabilia */}
-      <section
-        aria-label="Lembar Identitas dan Daftar Tempat"
-        className="paper-sheet passport-spread-spine mt-8 border border-[#1E324F]/30"
-      >
-        <div className="grid grid-cols-1 lg:grid-cols-12">
-          {/* Left Page: Authentic Passport Identity Ledger */}
-          <aside className="passport-spine-lg-left relative border-b border-[#1E324F]/20 p-6 sm:p-8 lg:col-span-5 lg:border-r lg:border-b-0">
-            <div className="flex items-baseline justify-between border-b border-[#1E324F]/25 pb-2">
-              <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#9E2A2B]">
-                Halaman Identitas
-              </span>
-              <span className="text-[10px] uppercase tracking-[0.16em] text-[#1E324F]">
-                Hal. 01
-              </span>
-            </div>
+      {/* Popular Destinations */}
+      <section aria-label="Destinasi Populer" className="mb-8">
+        <div className="mb-4 flex items-center justify-between">
+          <h2 className="font-brand text-xl font-bold text-[#14161C]">Destinasi Populer</h2>
+          <button
+            type="button"
+            onClick={onGoToExplore}
+            className="text-sm font-semibold text-[#F07F1F] hover:text-[#D96B15]"
+          >
+            Lihat semua
+          </button>
+        </div>
 
-            <div className="mt-5 flex items-start justify-between gap-4">
-              <div>
-                <p className="text-[10px] uppercase tracking-[0.18em] text-[#1E324F]/75">
-                  Nama Pemegang
-                </p>
-                <p className="mt-1 border-b border-dotted border-[#1E324F]/45 pb-1 font-editorial text-xl font-semibold text-[#0F1A2A]">
-                  {profile.name}
-                </p>
-              </div>
-
-              {/* Corner Rubber Seal */}
-              <div
-                aria-hidden="true"
-                className="flex h-16 w-16 shrink-0 -rotate-6 flex-col items-center justify-center rounded-full border-2 border-[#9E2A2B]/80 text-center text-[#9E2A2B]"
-              >
-                <span className="text-[7px] font-semibold uppercase tracking-[0.14em]">
-                  DISAHKAN
-                </span>
-                <span className="mt-0.5 font-editorial text-[9px] font-semibold uppercase">
-                  JAKARTA
-                </span>
-              </div>
-            </div>
-
-            <dl className="mt-5 space-y-4 text-sm">
-              <div className="flex items-baseline justify-between gap-4 border-b border-dotted border-[#1E324F]/40 pb-1.5">
-                <dt className="text-[11px] uppercase tracking-[0.14em] text-[#1E324F]/80">
-                  Nomor Paspor
-                </dt>
-                <dd className="font-medium tracking-[0.06em] text-[#0F1A2A]">
-                  {profile.passportNumber}
-                </dd>
-              </div>
-
-              <div className="flex items-baseline justify-between gap-4 border-b border-dotted border-[#1E324F]/40 pb-1.5">
-                <dt className="text-[11px] uppercase tracking-[0.14em] text-[#1E324F]/80">
-                  Tanggal Terbit
-                </dt>
-                <dd className="text-[#0F1A2A]">{formatIndonesianDate(profile.issuedAt)}</dd>
-              </div>
-
-              <div className="flex items-baseline justify-between gap-4 border-b border-dotted border-[#1E324F]/40 pb-1.5">
-                <dt className="text-[11px] uppercase tracking-[0.14em] text-[#1E324F]/80">
-                  Asal Kota
-                </dt>
-                <dd className="text-[#0F1A2A]">{profile.originCity}</dd>
-              </div>
-
-              <div className="flex items-baseline justify-between gap-4 border-b border-dotted border-[#1E324F]/40 pb-1.5">
-                <dt className="text-[11px] uppercase tracking-[0.14em] text-[#1E324F]/80">
-                  Jumlah Cap
-                </dt>
-                <dd className="font-semibold text-[#9E2A2B] tabular-nums">
-                  {stamps.length} dari {destinations.length}
-                </dd>
-              </div>
-
-              <div className="flex items-baseline justify-between gap-4 border-b border-dotted border-[#1E324F]/40 pb-1.5">
-                <dt className="text-[11px] uppercase tracking-[0.14em] text-[#1E324F]/80">
-                  Lencana Terbuka
-                </dt>
-                <dd className="font-medium text-[#0F1A2A] tabular-nums">
-                  {unlockedAchievementIds.length} dari {achievements.length}
-                </dd>
-              </div>
-            </dl>
-
-            {/* Handwritten Passport Signature */}
-            <div className="mt-6 border-t border-[#1E324F]/20 pt-4">
-              <span className="block text-[10px] uppercase tracking-[0.16em] text-[#1E324F]/75">
-                Tanda Tangan Pemegang
-              </span>
-              <p className="mt-1 font-hand text-3xl leading-none text-[#0F1A2A]">{profile.name}</p>
-              <p className="mt-3 font-hand text-base text-[#1E324F]">
-                “setiap tempat punya cerita, setiap perjalanan punya cap.”
-              </p>
-            </div>
-          </aside>
-
-          {/* Right Page: Asymmetrical Scrapbook Destination Layout */}
-          <div className="passport-spine-lg-right p-6 sm:p-8 lg:col-span-7">
-            <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#1E324F]/25 pb-2">
-              <h2 className="font-editorial text-xl font-semibold text-[#0F1A2A]">
-                {isOpen ? 'Tempat pada Halaman Ini' : 'Catatan Singgah di Jakarta'}
-              </h2>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {destinations.slice(0, 6).map((dest) => {
+            const collected = stampMap.get(dest.id);
+            return (
               <button
+                key={dest.id}
                 type="button"
-                onClick={onGoToExplore}
-                className="inline-flex items-center gap-1 text-xs font-semibold text-[#9E2A2B] hover:underline whitespace-nowrap"
+                onClick={() => onSelectDestination(dest.id)}
+                className="card-smooth flex flex-col overflow-hidden text-left transition-transform hover:-translate-y-1 hover:shadow-lg"
               >
-                <span>Lihat di Peta Kota</span>
-                <InkArrowIcon className="h-3.5 w-3.5" />
-              </button>
-            </div>
+                {/* Illustrated dome scene */}
+                <div className="relative aspect-[4/3] overflow-hidden">
+                  <div className="absolute inset-0 bg-[#F07F1F]/5" />
+                  <DestinationVisual destination={dest} className="h-full w-full object-cover" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
+                  
+                  {/* Rating pill */}
+                  <div className="absolute left-3 top-3">
+                    <div className="rating-pill">
+                      <svg className="h-3.5 w-3.5 star" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                      </svg>
+                      <span>4.8</span>
+                    </div>
+                  </div>
 
-            {/* 1. Featured Large Memorabilia Entry */}
-            <article className="relative mt-5 border-b border-[#1E324F]/20 pb-6">
-              <div className="grid grid-cols-1 gap-5 sm:grid-cols-12">
-                <div className="sm:col-span-5">
+                  {/* Heart button */}
                   <button
                     type="button"
-                    onClick={() => onSelectDestination(featuredDest.id)}
-                    className="group block w-full text-left"
+                    className="absolute right-3 top-3 heart-btn"
+                    aria-label="Simpan"
                   >
-                    <div className="border border-[#1E324F]/30 bg-[#EAE0CC] p-1.5 sm:-rotate-[0.9deg]">
-                      <div className="aspect-[4/3] w-full overflow-hidden">
-                        <DestinationVisual destination={featuredDest} />
-                      </div>
-                    </div>
+                    <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                    </svg>
                   </button>
+
+                  {/* Collected stamp overlay */}
+                  {collected && (
+                    <div className="absolute -bottom-2 -right-2 h-16 w-16 rotate-12">
+                      <PassportStamp destination={dest} collected={collected} size={64} />
+                    </div>
+                  )}
                 </div>
 
-                <div className="relative flex flex-col justify-between sm:col-span-7">
-                  <div>
-                    <div className="flex flex-wrap items-center gap-2 text-[11px] uppercase tracking-[0.12em] text-[#1E324F]">
-                      <span className="font-semibold text-[#9E2A2B]">{featuredDest.category}</span>
-                      <span aria-hidden="true">·</span>
-                      <span>{featuredDest.area}</span>
-                      <span aria-hidden="true">·</span>
-                      <span>Hal. {featuredDest.pageNumber ?? 2}</span>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => onSelectDestination(featuredDest.id)}
-                      className="mt-1 text-left"
-                    >
-                      <h3 className="font-editorial text-2xl font-semibold text-[#0F1A2A] hover:text-[#9E2A2B]">
-                        {featuredDest.name}
-                      </h3>
-                    </button>
-
-                    <p className="mt-2 text-xs leading-relaxed text-[#1E324F]">
-                      {featuredDest.story}
-                    </p>
-
-                    {featuredDest.marginNote && (
-                      <p className="mt-2 font-hand text-base text-[#9E2A2B]">
-                        catatan: {featuredDest.marginNote}
-                      </p>
-                    )}
+                {/* Content */}
+                <div className="flex flex-1 flex-col p-4">
+                  <div className="flex items-center gap-1.5 mb-1">
+                    <span className="text-[10px] uppercase tracking-wider font-semibold text-[#F07F1F]">
+                      {dest.category}
+                    </span>
+                    <span className="h-px w-1 bg-[#E5E7EB]" />
+                    <span className="text-[10px] text-[#6B7280]">{dest.area}</span>
                   </div>
+                  <h3 className="font-bold text-[#14161C] mb-1">{dest.name}</h3>
+                  <p className="text-sm text-[#6B7280] line-clamp-2 mb-3 flex-1">
+                    {dest.shortSubtitle}
+                  </p>
 
-                  <div className="mt-4 flex items-center justify-between gap-4">
-                    <button
-                      type="button"
-                      onClick={() => onSelectDestination(featuredDest.id)}
-                      className="inline-flex min-h-[40px] items-center gap-1.5 border-b border-[#9E2A2B] py-1 text-xs font-semibold text-[#9E2A2B] hover:text-[#7A1F20]"
-                    >
-                      <span>Buka Lembar Destinasi</span>
-                      <InkArrowIcon className="h-3.5 w-3.5" />
-                    </button>
-
-                    <div className="pointer-events-none shrink-0">
-                      <PassportStamp
-                        destination={featuredDest}
-                        collected={featuredStamp}
-                        size={74}
-                      />
-                    </div>
+                  {/* Date/Status */}
+                  <div className="flex items-center justify-between text-xs font-medium">
+                    <span className={collected ? 'text-[#F07F1F]' : 'text-[#9CA3AF]'}>
+                      {collected ? 'Sudah dicap' : 'Belum dicap'}
+                    </span>
+                    <span className="flex items-center gap-1 text-[#F07F1F] hover:underline">
+                      Lihat detail
+                      <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                      </svg>
+                    </span>
                   </div>
                 </div>
-              </div>
-            </article>
+              </button>
+            );
+          })}
+        </div>
+      </section>
 
-            {/* 2. Two Ticket-Like Secondary Entries (staggered & rotated) */}
-            {ticketDests.length > 0 && (
-              <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                {ticketDests.map((dest, idx) => {
-                  const collected = stampMap.get(dest.id);
-                  const tiltClass = idx % 2 === 0 ? 'sm:rotate-[1.1deg]' : 'sm:-rotate-[1deg]';
-                  return (
-                    <button
-                      key={dest.id}
-                      type="button"
-                      onClick={() => onSelectDestination(dest.id)}
-                      className={`ticket-stub flex flex-col justify-between p-3.5 text-left transition-colors hover:border-[#9E2A2B] ${tiltClass}`}
-                    >
-                      <div>
-                        <div className="flex items-start gap-3">
-                          <div className="h-16 w-20 shrink-0 overflow-hidden border border-[#1E324F]/25 bg-[#EAE0CC]">
-                            <DestinationVisual destination={dest} />
-                          </div>
-                          <div className="min-w-0">
-                            <p className="text-[10px] uppercase tracking-[0.12em] text-[#9E2A2B]">
-                              {dest.category} · Hal. {dest.pageNumber ?? 2}
-                            </p>
-                            <h3 className="mt-0.5 font-editorial text-base font-semibold leading-snug text-[#0F1A2A]">
-                              {dest.name}
-                            </h3>
-                            <p className="mt-0.5 text-[11px] text-[#1E324F]">{dest.area}</p>
-                          </div>
-                        </div>
-
-                        {dest.marginNote && (
-                          <p className="mt-2 font-hand text-base leading-snug text-[#1E324F]">
-                            “{dest.marginNote}”
-                          </p>
-                        )}
-                      </div>
-
-                      <div className="ticket-perforated-edge mt-3 flex items-center justify-between pt-2 text-[11px]">
-                        <span className={collected ? 'font-semibold text-[#9E2A2B]' : 'text-[#1E324F]'}>
-                          {collected ? 'Sudah Dicap' : 'Belum Dicap'}
-                        </span>
-                        {collected ? (
-                          <InkCheckNibIcon className="h-4 w-4 text-[#9E2A2B]" />
-                        ) : (
-                          <InkPinMarkerIcon className="h-4 w-4 text-[#1E324F]" />
-                        )}
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-            )}
-
-            {/* 3. Editorial Text Index List for Remaining Destinations */}
-            {indexDests.length > 0 && (
-              <div className="mt-6">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#1E324F]">
-                  Indeks Lembar Lainnya
-                </p>
-                <ul className="mt-2 divide-y divide-[#1E324F]/15 border-t border-b border-[#1E324F]/20">
-                  {indexDests.map((dest) => {
-                    const collected = stampMap.get(dest.id);
-                    return (
-                      <li key={dest.id}>
-                        <button
-                          type="button"
-                          onClick={() => onSelectDestination(dest.id)}
-                          className="flex w-full items-center justify-between gap-3 py-2.5 text-left transition-colors hover:bg-[#EAE0CC]/45"
-                        >
-                          <div className="min-w-0">
-                            <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
-                              <span className="font-editorial text-base font-semibold text-[#0F1A2A]">
-                                {dest.name}
-                              </span>
-                              <span className="text-[11px] text-[#1E324F]">
-                                {dest.category} · {dest.area}
-                              </span>
-                            </div>
-                            {dest.marginNote && (
-                              <p className="font-hand text-sm text-[#1E324F]/85">
-                                {dest.marginNote}
-                              </p>
-                            )}
-                          </div>
-
-                          <div className="flex shrink-0 items-center gap-3">
-                            <span className="text-[11px] uppercase tracking-[0.1em] text-[#1E324F]">
-                              Hal. {dest.pageNumber ?? 2}
-                            </span>
-                            {collected ? (
-                              <InkCheckNibIcon className="h-4 w-4 text-[#9E2A2B]" />
-                            ) : (
-                              <InkPinMarkerIcon className="h-4 w-4 text-[#1E324F]/60" />
-                            )}
-                          </div>
-                        </button>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
-            )}
+      {/* My Progress Strip */}
+      <section aria-label="Progress Pengecapan" className="mb-8">
+        <div className="card-soft p-4">
+          <div className="flex items-center justify-between mb-3">
+            <h3 className="font-bold text-[#14161C]">Kemajuanmu</h3>
+            <span className="text-xs font-semibold text-[#F07F1F]">
+              {stamps.length} dari {destinations.length} tempat
+            </span>
           </div>
+          <StampProgressStrip
+            destinations={destinations}
+            stamps={stamps}
+            onSelectDestination={onSelectDestination}
+            compact
+          />
         </div>
       </section>
     </div>

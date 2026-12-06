@@ -18,11 +18,11 @@ const MOBILE_NAV_ITEMS: Array<{
   label: string;
   icon: ComponentType<{ className?: string }>;
 }> = [
-  { route: 'passport', label: 'Paspor', icon: InkPassportIcon },
-  { route: 'explore', label: 'Jelajah', icon: InkCompassRoseIcon },
-  { route: 'collections', label: 'Koleksi', icon: InkRibbonMedalIcon },
-  { route: 'journal', label: 'Jurnal', icon: InkJournalNibIcon },
-  { route: 'profile', label: 'Profil', icon: InkTravelerProfileIcon },
+  { route: 'passport', label: 'Beranda', icon: InkPassportIcon },
+  { route: 'explore', label: 'Rute', icon: InkCompassRoseIcon },
+  { route: 'collections', label: 'Perjalanan', icon: InkRibbonMedalIcon },
+  { route: 'journal', label: 'Lainnya', icon: InkJournalNibIcon },
+  { route: 'profile', label: 'Pengaturan', icon: InkTravelerProfileIcon },
 ];
 
 export function BottomNavigation({ currentRoute, onNavigate }: BottomNavigationProps) {
@@ -31,9 +31,9 @@ export function BottomNavigation({ currentRoute, onNavigate }: BottomNavigationP
   return (
     <nav
       aria-label="Navigasi bawah"
-      className="fixed right-0 bottom-0 left-0 z-40 border-t border-[#1E324F]/25 bg-[#F4ECDC] md:hidden animate-[navGlowPulse_3s_ease-in-out_infinite]"
+      className="fixed bottom-0 left-0 right-0 z-40 rounded-t-3xl border-t border-[#E5E7EB] bg-[#FFFFFF] md:hidden"
     >
-      <div className="grid h-16 grid-cols-5 items-center">
+      <div className="grid h-20 grid-cols-5 items-center px-2 pb-2">
         {MOBILE_NAV_ITEMS.map(({ route, label, icon: Icon }) => {
           const isActive = activeNav === route;
           return (
@@ -42,17 +42,25 @@ export function BottomNavigation({ currentRoute, onNavigate }: BottomNavigationP
               type="button"
               onClick={() => onNavigate(route)}
               aria-current={isActive ? 'page' : undefined}
-              className={`relative flex h-full min-h-[44px] flex-col items-center justify-center gap-0.5 transition-colors ${
-                isActive
-                  ? 'text-[#9E2A2B] animate-[shadowFloat_2.5s_ease-in-out_infinite]'
-                  : 'text-[#1E324F] hover:text-[#0F1A2A] hover:animate-[shadowFloat_2s_ease-in-out_infinite] hover:animate-none'
+              className={`relative flex h-full flex-col items-center justify-center gap-1.5 transition-colors ${
+                isActive ? 'text-[#F07F1F]' : 'text-[#6B7280]'
               }`}
             >
-              {isActive && (
-                <span className="absolute top-0 right-3 left-3 h-[2px] bg-[#9E2A2B] animate-[navSlideActive_0.4s_cubic-bezier(0.34,1.56,0.64,1)]" />
-              )}
-              <Icon className={`h-5 w-5 transition-transform ${isActive ? 'scale-105' : 'group-hover:scale-110'}`} />
-              <span className={`text-[11px] leading-none ${isActive ? 'font-semibold' : 'font-normal'}`}>
+              <div
+                className={`relative flex flex-col items-center justify-center transition-transform ${
+                  isActive ? 'scale-110' : 'group-hover:scale-105'
+                }`}
+              >
+                <Icon
+                  className={`h-7 w-7 transition-transform ${
+                    isActive ? 'text-[#F07F1F]' : 'text-[#9CA3AF]'
+                  }`}
+                />
+                {isActive && (
+                  <span className="absolute bottom-1 h-1.5 w-1.5 rounded-full bg-[#F07F1F]" />
+                )}
+              </div>
+              <span className={`text-[11px] leading-none transition-colors ${isActive ? 'font-semibold' : 'font-medium'}`}>
                 {label}
               </span>
             </button>

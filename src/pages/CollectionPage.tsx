@@ -31,220 +31,180 @@ export function CollectionPage({
   const indexAchievements = achievements.slice(3);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 pt-6 pb-24 sm:px-6 md:pb-14">
-      {/* Masthead */}
-      <div className="flex flex-col gap-2 border-b border-[#1E324F]/25 pb-4 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#9E2A2B]">
-            Arsip Lencana & Trofi
-          </p>
-          <h1 className="mt-1 font-editorial text-2xl font-semibold text-[#0F1A2A] sm:text-3xl">
-            Lemari Penghargaan PasKal
-          </h1>
-        </div>
+    <div className="mx-auto max-w-6xl px-4 pt-6 pb-24 sm:px-6 md:pb-14">
+      {/* Header */}
+      <div className="mb-6">
+        <h1 className="font-brand text-2xl font-bold text-[#14161C] sm:text-3xl">Lencana</h1>
+        <p className="mt-1 text-sm text-[#6B7280]">Kumpulkan badge untuk pencapaianmu</p>
+      </div>
 
-        <div className="inline-flex items-baseline gap-2 border border-dashed border-[#9E2A2B]/60 px-3 py-1.5 text-sm">
-          <span className="text-xs uppercase tracking-[0.12em] text-[#1E324F]">Terbuka</span>
-          <span className="font-editorial text-xl font-semibold text-[#9E2A2B] tabular-nums">
-            {unlockedAchievementIds.length} dari {achievements.length}
-          </span>
+      {/* Stats */}
+      <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
+        <div className="rounded-2xl bg-[#FFFFFF] p-3 text-center shadow-sm">
+          <div className="text-2xl font-bold text-[#F07F1F]">{unlockedAchievementIds.length}</div>
+          <div className="text-xs font-medium text-[#6B7280] mt-1">Terbuka</div>
+        </div>
+        <div className="rounded-2xl bg-[#FFFFFF] p-3 text-center shadow-sm">
+          <div className="text-2xl font-bold text-[#14161C]">{achievements.length}</div>
+          <div className="text-xs font-medium text-[#6B7280] mt-1">Total</div>
         </div>
       </div>
 
-      {/* Pedestal + Asymmetrical Archive */}
-      <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-12">
-        {/* Sticky 3D Specimen Pedestal */}
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        {/* Featured Achievement */}
         <section
-          aria-label="Etalase Lencana 3D"
-          className="paper-sheet-aged flex flex-col self-start border border-[#1E324F]/30 lg:sticky lg:top-20 lg:col-span-5"
+          aria-label="Etalase Lencana"
+          className="card-soft flex flex-col self-start border border-[#E5E7EB] lg:sticky lg:top-20 lg:col-span-5"
         >
-          <div className="relative h-72 w-full sm:h-80">
+          <div className="relative h-64 w-full overflow-hidden rounded-t-3xl">
             <BadgeScene
               achievement={selected}
               unlocked={selectedUnlocked}
               reduceMotion={reduceMotion}
             />
-            <div className="pointer-events-none absolute right-3 bottom-3 flex items-center gap-1.5 border border-[#1E324F]/25 bg-[#F4ECDC]/92 px-2.5 py-1 text-[11px] text-[#1E324F]">
-              <InkResetArrowIcon className="h-3 w-3" />
-              <span className="font-hand text-sm leading-none">geser untuk memutar</span>
-            </div>
           </div>
 
-          <div className="border-t border-[#1E324F]/25 bg-[#F4ECDC] p-5">
-            <div className="flex items-center justify-between gap-2 text-xs">
-              <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#9E2A2B]">
-                Tingkat {TIER_LABELS[selected.tier]}
-              </span>
+          <div className="p-5">
+            <div className="mb-3 flex items-center justify-between">
+              <div>
+                <div className="text-xs font-semibold uppercase text-[#6B7280]">Tingkat</div>
+                <div className="font-bold text-[#F07F1F]">{TIER_LABELS[selected.tier]}</div>
+              </div>
               {selectedUnlocked ? (
-                <span className="inline-flex items-center gap-1 font-semibold text-[#9E2A2B]">
-                  <InkRibbonMedalIcon className="h-3.5 w-3.5" />
-                  <span>Telah Terbuka</span>
+                <span className="rounded-full bg-[#10B981]/10 px-3 py-1 text-xs font-semibold text-[#10B981]">
+                  Terbuka
                 </span>
               ) : (
-                <span className="inline-flex items-center gap-1 text-[#1E324F]">
-                  <InkPadlockIcon className="h-3.5 w-3.5" />
-                  <span>Belum Terbuka</span>
+                <span className="rounded-full bg-[#E5E7EB] px-3 py-1 text-xs font-semibold text-[#6B7280]">
+                  Kunci
                 </span>
               )}
             </div>
 
-            <h2 className="mt-1.5 font-editorial text-2xl font-semibold text-[#0F1A2A]">
-              {selected.title}
-            </h2>
-            <p className="mt-1.5 text-sm leading-relaxed text-[#1E324F]">{selected.description}</p>
-            <p className="mt-3 border-t border-dotted border-[#1E324F]/40 pt-3 text-xs text-[#0F1A2A]">
+            <h2 className="font-bold text-[#14161C] text-xl">{selected.title}</h2>
+            <p className="mt-2 text-sm text-[#6B7280]">{selected.description}</p>
+            <p className="mt-3 rounded-xl bg-[#F9FAFB] px-3 py-2 text-xs text-[#6B7280]">
               Syarat: {selected.milestoneLabel}
             </p>
           </div>
         </section>
 
-        {/* Asymmetrical Plaques, Ticket Stubs & Ruled Index */}
-        <section aria-label="Rak Lencana" className="space-y-6 lg:col-span-7">
+        {/* Achievement List */}
+        <section aria-label="Daftar Lencana" className="space-y-4 lg:col-span-7">
           {featuredAchievement && (
             <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#1E324F]">
-                Penghargaan Utama
-              </p>
+              <h3 className="mb-2 font-bold text-[#14161C]">Penghargaan Utama</h3>
               <button
                 type="button"
                 onClick={() => setSelectedId(featuredAchievement.id)}
-                className={`paper-sheet mt-2 flex w-full flex-col justify-between border p-5 text-left transition-colors ${
+                className={`card-smooth flex w-full items-center justify-between p-4 text-left transition-all ${
                   selected.id === featuredAchievement.id
-                    ? 'border-[#9E2A2B]'
-                    : 'border-[#1E324F]/30 hover:border-[#9E2A2B]'
+                    ? 'ring-2 ring-[#F07F1F]'
+                    : 'hover:shadow-md'
                 }`}
               >
-                <div className="flex items-start justify-between gap-4">
-                  <div>
-                    <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#9E2A2B]">
-                      {TIER_LABELS[featuredAchievement.tier]} ·{' '}
-                      {featuredAchievement.modelType === 'trophy'
-                        ? 'Trofi'
-                        : featuredAchievement.modelType === 'plaque'
-                        ? 'Plakat'
-                        : 'Medali'}
-                    </span>
-                    <h3 className="mt-1 font-editorial text-xl font-semibold text-[#0F1A2A]">
-                      {featuredAchievement.title}
-                    </h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-[#1E324F]">
-                      {featuredAchievement.description}
-                    </p>
-                  </div>
-                  <div className="shrink-0 pt-1 text-[#9E2A2B]">
+                <div className="flex items-center gap-4">
+                  <div className="h-12 w-12 rounded-full bg-[#FDF2F8] flex items-center justify-center text-[#F07F1F]">
                     {unlockedSet.has(featuredAchievement.id) ? (
-                      <InkRibbonMedalIcon className="h-6 w-6 text-[#9E2A2B]" />
+                      <InkRibbonMedalIcon className="h-6 w-6" />
                     ) : (
-                      <InkPadlockIcon className="h-6 w-6 text-[#1E324F]/60" />
+                      <InkPadlockIcon className="h-6 w-6" />
                     )}
                   </div>
+                  <div className="text-left">
+                    <div className="text-xs font-semibold text-[#F07F1F]">
+                      {TIER_LABELS[featuredAchievement.tier]} · {featuredAchievement.modelType}
+                    </div>
+                    <h3 className="font-bold text-[#14161C]">{featuredAchievement.title}</h3>
+                  </div>
                 </div>
-                <div className="mt-4 flex items-center justify-between border-t border-dotted border-[#1E324F]/35 pt-2.5 text-xs text-[#0F1A2A]">
-                  <span>{featuredAchievement.milestoneLabel}</span>
-                  <span className="font-hand text-base text-[#9E2A2B]">
-                    {unlockedSet.has(featuredAchievement.id) ? 'sudah terbuka' : 'masih terkunci'}
-                  </span>
-                </div>
+                <svg className="h-5 w-5 text-[#9CA3AF]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                </svg>
               </button>
             </div>
           )}
 
-          {/* Two Ticket-Style Milestones */}
+          {/* Two Milestone Cards */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {ticketAchievements.map((ach, idx) => {
               const isUnlocked = unlockedSet.has(ach.id);
               const isSelected = ach.id === selected.id;
-              const tiltClass = idx % 2 === 0 ? 'sm:-rotate-[0.9deg]' : 'sm:rotate-[1deg]';
-
               return (
                 <button
                   key={ach.id}
                   type="button"
                   onClick={() => setSelectedId(ach.id)}
-                  className={`ticket-stub flex flex-col justify-between p-4 text-left transition-colors ${tiltClass} ${
-                    isSelected ? 'border-[#9E2A2B]' : 'hover:border-[#9E2A2B]'
+                  className={`card-smooth flex flex-col justify-between p-4 text-left transition-all ${
+                    isSelected ? 'ring-2 ring-[#F07F1F]' : 'hover:shadow-md'
                   }`}
                 >
                   <div>
-                    <div className="flex items-start justify-between gap-2">
-                      <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#9E2A2B]">
-                        {TIER_LABELS[ach.tier]} ·{' '}
-                        {ach.modelType === 'trophy'
-                          ? 'Trofi'
-                          : ach.modelType === 'plaque'
-                          ? 'Plakat'
-                          : 'Medali'}
-                      </span>
+                    <div className="mb-2 flex items-center justify-between">
+                      <div className="text-xs font-semibold text-[#F07F1F]">
+                        {TIER_LABELS[ach.tier]} · {ach.modelType}
+                      </div>
                       {isUnlocked ? (
-                        <InkRibbonMedalIcon className="h-4 w-4 text-[#9E2A2B]" />
+                        <div className="h-6 w-6 rounded-full bg-[#10B981] flex items-center justify-center text-white">
+                          <InkRibbonMedalIcon className="h-4 w-4" />
+                        </div>
                       ) : (
-                        <InkPadlockIcon className="h-4 w-4 text-[#1E324F]/60" />
+                        <div className="h-6 w-6 rounded-full bg-[#E5E7EB] flex items-center justify-center text-[#6B7280]">
+                          <InkPadlockIcon className="h-4 w-4" />
+                        </div>
                       )}
                     </div>
-                    <h3 className="mt-1 font-editorial text-lg font-semibold text-[#0F1A2A]">
-                      {ach.title}
-                    </h3>
-                    <p className="mt-1.5 text-xs leading-relaxed text-[#1E324F]">
-                      {ach.description}
-                    </p>
+                    <h3 className="font-bold text-[#14161C]">{ach.title}</h3>
+                    <p className="mt-2 text-sm text-[#6B7280]">{ach.description}</p>
                   </div>
 
-                  <div className="ticket-perforated-edge mt-3 pt-2 text-[11px] text-[#0F1A2A]">
-                    {ach.milestoneLabel}
+                  <div className="mt-3 pt-3 border-t border-[#E5E7EB]">
+                    <p className="text-xs text-[#6B7280]">{ach.milestoneLabel}</p>
                   </div>
                 </button>
               );
             })}
           </div>
 
-          {/* Ruled Index of Remaining Achievements */}
-          <div className="paper-sheet border border-[#1E324F]/25 p-5">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#1E324F]">
-              Daftar Penghargaan Lainnya
-            </p>
-            <ul className="mt-3 divide-y divide-[#1E324F]/15">
-              {indexAchievements.map((ach) => {
-                const isUnlocked = unlockedSet.has(ach.id);
-                const isSelected = ach.id === selected.id;
+          {/* Remaining Achievements */}
+          <div className="space-y-2">
+            {indexAchievements.map((ach) => {
+              const isUnlocked = unlockedSet.has(ach.id);
+              const isSelected = ach.id === selected.id;
 
-                return (
-                  <li key={ach.id}>
-                    <button
-                      type="button"
-                      onClick={() => setSelectedId(ach.id)}
-                      className={`flex w-full items-center justify-between gap-4 px-2 py-3 text-left transition-colors ${
-                        isSelected ? 'bg-[#EAE0CC]/80' : 'hover:bg-[#EAE0CC]/40'
-                      }`}
-                    >
-                      <div className="min-w-0">
-                        <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-                          <span className="font-editorial text-base font-semibold text-[#0F1A2A]">
-                            {ach.title}
-                          </span>
-                          <span className="text-[11px] uppercase tracking-[0.1em] text-[#9E2A2B]">
-                            {TIER_LABELS[ach.tier]} ·{' '}
-                            {ach.modelType === 'trophy'
-                              ? 'Trofi'
-                              : ach.modelType === 'plaque'
-                              ? 'Plakat'
-                              : 'Medali'}
-                          </span>
-                        </div>
-                        <p className="mt-0.5 text-xs text-[#1E324F]">{ach.milestoneLabel}</p>
+              return (
+                <button
+                  key={ach.id}
+                  type="button"
+                  onClick={() => setSelectedId(ach.id)}
+                  className={`card-smooth flex w-full items-center justify-between p-4 text-left transition-all ${
+                    isSelected ? 'bg-[#FDF2F8] ring-2 ring-[#F07F1F]/20' : 'hover:shadow-md'
+                  }`}
+                >
+                  <div className="flex items-center gap-4 min-w-0">
+                    <div className="h-10 w-10 rounded-full bg-[#F9FAFB] flex items-center justify-center flex-shrink-0">
+                      {isUnlocked ? (
+                        <InkRibbonMedalIcon className="h-5 w-5 text-[#F07F1F]" />
+                      ) : (
+                        <InkPadlockIcon className="h-5 w-5 text-[#9CA3AF]" />
+                      )}
+                    </div>
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2">
+                        <span className="font-bold text-[#14161C]">{ach.title}</span>
+                        <span className="rounded-full bg-[#F07F1F]/10 px-2 py-0.5 text-[10px] font-semibold text-[#F07F1F]">
+                          {TIER_LABELS[ach.tier]}
+                        </span>
                       </div>
-
-                      <div className="shrink-0">
-                        {isUnlocked ? (
-                          <InkRibbonMedalIcon className="h-5 w-5 text-[#9E2A2B]" />
-                        ) : (
-                          <InkPadlockIcon className="h-5 w-5 text-[#1E324F]/55" />
-                        )}
-                      </div>
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
+                      <p className="text-xs text-[#6B7280] truncate">{ach.milestoneLabel}</p>
+                    </div>
+                  </div>
+                  <svg className="h-5 w-5 text-[#9CA3AF] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                  </svg>
+                </button>
+              );
+            })}
           </div>
         </section>
       </div>
