@@ -1,0 +1,6 @@
+{
+  "name": "PasKal — Paspor Lokal",
+  "description": "Paspor perjalanan digital interaktif 3D untuk menjelajahi destinasi sejarah, budaya, dan kuliner Jakarta.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": []
+}
