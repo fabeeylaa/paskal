@@ -34,7 +34,7 @@ export const JAKARTA_DESTINATIONS: Destination[] = [
     pageNumber: 2,
     marginNote: 'lonceng tua masih tampak dari pelataran',
     coordinates: { lat: -6.1352, lng: 106.8133 },
-    imageUrl: '/src/assets/images/jakarta_museum_fatahillah_1796481714301.jpg',
+    imageUrl: 'https://images.pexels.com/photos/210019/pexels-photo-210019.jpeg',
     shortSubtitle: 'Bekas balai kota dari tahun 1710 dengan lantai batu dan menara lonceng.',
     story:
       'Selesai dibangun pada tahun 1710 sebagai Stadhuis atau Balai Kota Batavia, gedung ini kini menjadi Museum Sejarah Jakarta. Tangga kayu lebar dan halaman belakangnya menyimpan kisah panjang warga kota.',
@@ -58,7 +58,7 @@ export const JAKARTA_DESTINATIONS: Destination[] = [
     pageNumber: 3,
     marginNote: 'papan nama toko kain dari kayu tua',
     coordinates: { lat: -6.1656, lng: 106.8347 },
-    imageUrl: '/src/assets/images/jakarta_pasar_baru_1796481715666.jpg',
+    imageUrl: 'https://images.pexels.com/photos/1828402/pexels-photo-1828402.jpeg',
     shortSubtitle: 'Di sini, papan nama lama dan toko keluarga masih berdiri berdampingan.',
     story:
       'Dibuka sejak tahun 1820 dengan nama Passer Baroe, lorong belanja ini mempertemukan penjahit jas lawas, toko kain, kedai bakmi lama, dan pelanggan tetap dari generasi ke generasi.',
@@ -226,7 +226,7 @@ export const JAKARTA_DESTINATIONS: Destination[] = [
     pageNumber: 6,
     marginNote: 'ruang baca tenang di lantai atas',
     coordinates: { lat: -6.1900, lng: 106.8389 },
-    imageUrl: '/src/assets/images/jakarta_taman_ismail_marzuki_1796481716107.jpg',
+    imageUrl: 'https://images.pexels.com/photos/1774545/pexels-photo-1774545.jpeg',
     shortSubtitle: 'Gedung pertunjukan, ruang baca tenang, dan pelataran teduh di Cikini.',
     story:
       'Diresmikan pada tahun 1968 di bekas kebun Cikini milik Raden Saleh, Taman Ismail Marzuki menjadi rumah bagi pementasan teater, diskusi sastra, pemutaran film, dan perpustakaan umum warga Jakarta.',

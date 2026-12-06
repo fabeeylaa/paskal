@@ -82,44 +82,45 @@ export function ExplorePage({
         <div className="flex flex-wrap items-center gap-3">
           <div
             role="group"
-            aria-label="Filter kategori destinasi"
-            className="flex flex-wrap items-center border-b border-[#1E324F]/25"
-          >
-            {DESTINATION_CATEGORIES.map((category) => {
-              const active = activeCategory === category;
-              return (
-                <button
-                  key={category}
-                  type="button"
-                  onClick={() => {
-                    setActiveCategory(category);
-                    if (
-                      selectedDestination &&
-                      category !== 'Semua' &&
-                      selectedDestination.category !== category
-                    ) {
-                      setSelectedId(null);
-                    }
-                  }}
-                  className={`min-h-[42px] border-b-2 px-3 py-1.5 text-xs tracking-[0.04em] transition-colors whitespace-nowrap ${
-                    active
-                      ? 'border-[#9E2A2B] font-semibold text-[#9E2A2B]'
-                      : 'border-transparent text-[#1E324F] hover:text-[#0F1A2A]'
-                  }`}
-                >
-                  {category}
-                </button>
-              );
-            })}
-          </div>
+             aria-label="Filter kategori destinasi"
+             className="flex flex-wrap items-center border-b border-[#1E324F]/25"
+           >
+             {DESTINATION_CATEGORIES.map((category) => {
+               const active = activeCategory === category;
+               return (
+                 <button
+                   key={category}
+                   type="button"
+                   onClick={() => {
+                     setActiveCategory(category);
+                     if (
+                       selectedDestination &&
+                       category !== 'Semua' &&
+                       selectedDestination.category !== category
+                     ) {
+                       setSelectedId(null);
+                     }
+                   }}
+                   className={`min-h-[42px] border-b-2 px-3 py-1.5 text-xs tracking-[0.04em] transition-all whitespace-nowrap ${
+                     active
+                       ? 'border-[#9E2A2B] font-semibold text-[#9E2A2B] animate-[shadowFloat_2.5s_ease-in-out_infinite]'
+                       : 'border-transparent text-[#1E324F] hover:text-[#0F1A2A] hover:animate-[shadowFloat_2s_ease-in-out_infinite] hover:animate-none'
+                   }`}
+                 >
+                   {category}
+                 </button>
+               );
+             })}
+           </div>
 
           <button
             type="button"
             onClick={handleLocateMe}
-            className="inline-flex min-h-[44px] items-center gap-1.5 border border-[#1E324F]/45 bg-[#F4ECDC] px-3.5 py-2 text-xs font-medium text-[#0F1A2A] transition-colors hover:border-[#9E2A2B] hover:text-[#9E2A2B] whitespace-nowrap"
+            className="relative inline-flex min-h-[44px] items-center gap-1.5 border border-[#1E324F]/45 bg-[#F4ECDC] px-3.5 py-2 text-xs font-medium text-[#0F1A2A] transition-colors hover:border-[#9E2A2B] hover:text-[#9E2A2B] whitespace-nowrap overflow-hidden animate-[shadowFloat_2.5s_ease-in-out_infinite]"
           >
+            <span className="absolute inset-0 -translate-x-full animate-[shimmerFlow_2s_linear_infinite] bg-gradient-to-r from-transparent via-[#9E2A2B]/10 to-transparent" />
             <InkCrosshairIcon className="h-4 w-4 text-[#9E2A2B]" />
-            <span>{geoStatus === 'loading' ? 'Mencari Lokasi...' : 'Lokasi Saya'}</span>
+            <span className="relative z-10">{geoStatus === 'loading' ? 'Mencari Lokasi...' : 'Lokasi Saya'}</span>
           </button>
         </div>
       </div>

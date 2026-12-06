@@ -90,7 +90,7 @@ export function DestinationPreview({
             <button
               type="button"
               onClick={() => onSelectDetail(destination.id)}
-              className="inline-flex min-h-[42px] items-center gap-1.5 border border-[#0F1A2A] bg-[#0F1A2A] px-3.5 py-2 text-xs font-medium tracking-[0.04em] text-[#F4ECDC] transition-colors hover:border-[#9E2A2B] hover:bg-[#9E2A2B] whitespace-nowrap"
+              className="inline-flex min-h-[42px] items-center gap-1.5 border border-[#0F1A2A] bg-[#0F1A2A] px-3.5 py-2 text-xs font-medium tracking-[0.04em] text-[#F4ECDC] transition-colors hover:border-[#9E2A2B] hover:bg-[#9E2A2B] whitespace-nowrap animate-[shadowFloat_2.5s_ease-in-out_infinite]"
             >
               <span>Buka Lembar</span>
               <InkArrowIcon className="h-3.5 w-3.5" />
