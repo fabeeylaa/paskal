@@ -48,7 +48,7 @@ export function DestinationPreview({
             <div className="flex items-start justify-between gap-2">
               <div>
                 <div className="flex flex-wrap items-center gap-1.5 text-[10px] text-[#6B7280]">
-                  <span className="font-semibold text-[#F07F1F]">{destination.category}</span>
+                  <span className="font-semibold text-accent">{destination.category}</span>
                   <span aria-hidden="true">·</span>
                   <span>{destination.area}</span>
                   <span aria-hidden="true">·</span>
@@ -61,7 +61,7 @@ export function DestinationPreview({
                 type="button"
                 onClick={onClose}
                 aria-label="Tutup pratinjau destinasi"
-                className="flex h-8 w-8 items-center justify-center rounded-full bg-[#E5E7EB] text-[#6B7280] hover:bg-[#F07F1F] hover:text-white transition-colors"
+                className="flex h-8 w-8 items-center justify-center rounded-full bg-[#E5E7EB] text-[#6B7280] hover:bg-accent hover:text-white transition-colors"
               >
                 <InkCloseMarkIcon className="h-3.5 w-3.5" />
               </button>
@@ -69,14 +69,14 @@ export function DestinationPreview({
 
             <p className="mt-1.5 text-xs text-[#6B7280] line-clamp-2">{destination.shortSubtitle}</p>
             {destination.marginNote && (
-              <p className="mt-1 font-medium text-[#F07F1F] text-sm">“{destination.marginNote}”</p>
+              <p className="mt-1 font-medium text-accent text-sm">“{destination.marginNote}”</p>
             )}
           </div>
 
           <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#E5E7EB] pt-2.5">
             <div className="flex items-center gap-2 text-xs">
               {stamp ? (
-                <span className="inline-flex items-center gap-1 rounded-full bg-[#F07F1F] px-2 py-0.5 font-semibold text-white">
+                <span className="inline-flex items-center gap-1 rounded-full bg-accent px-2 py-0.5 font-semibold text-white">
                   <InkCheckNibIcon className="h-3 w-3" />
                   Sudah Dicap
                 </span>
@@ -86,7 +86,7 @@ export function DestinationPreview({
 
               {distanceMeters !== null && (
                 <span className="inline-flex items-center gap-1 text-[#6B7280]">
-                  <InkPinMarkerIcon className="h-3 w-3 text-[#F07F1F]" />
+                  <InkPinMarkerIcon className="h-3 w-3 text-accent" />
                   {formatDistanceIndonesian(distanceMeters)}
                 </span>
               )}

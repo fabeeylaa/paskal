@@ -72,7 +72,7 @@ export function ExplorePage({
       </div>
 
       {/* Category Chips */}
-      <div className="mb-6 overflow-x-auto pb-2 scrollbar-hide">
+      <div className="-mx-2 mb-4 overflow-x-auto px-2 pt-1 pb-3 scrollbar-hide">
         <div className="flex gap-2">
           {DESTINATION_CATEGORIES.map((category) => {
             const active = activeCategory === category;
@@ -114,7 +114,7 @@ export function ExplorePage({
       {/* Map + Sidebar */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Map Container */}
-        <div className="relative h-[420px] overflow-hidden rounded-3xl border border-[#E5E7EB] bg-[#E3EFEF] sm:h-[490px] lg:col-span-8 lg:h-[580px]">
+        <div className="relative h-[420px] overflow-hidden rounded-3xl border border-[#E5E7EB] bg-[#EDE3D1] sm:h-[490px] lg:col-span-8 lg:h-[580px]">
           <ExploreMap
             destinations={filteredDestinations}
             stamps={stamps}
@@ -139,7 +139,7 @@ export function ExplorePage({
           {/* Map Legend */}
           <div className="pointer-events-none absolute top-4 left-4 z-[400] flex items-center gap-2 rounded-full bg-[#FFFFFF]/95 px-3 py-1.5 text-xs shadow-sm">
             <div className="flex items-center gap-1.5">
-              <div className="h-2.5 w-2.5 rounded-full bg-[#F07F1F]" />
+              <div className="h-2.5 w-2.5 rounded-full bg-accent" />
               <span>Sudah Dicap</span>
             </div>
             <div className="h-px w-px bg-[#E5E7EB]" />
@@ -167,7 +167,7 @@ export function ExplorePage({
         <aside className="card-smooth flex flex-col border border-[#E5E7EB] lg:col-span-4 lg:h-[580px]">
           <div className="flex items-center justify-between border-b border-[#E5E7EB] p-4">
             <h2 className="font-bold text-[#14161C]">Indeks Lokasi</h2>
-            <span className="rounded-full bg-[#F07F1F]/10 px-2.5 py-0.5 text-xs font-semibold text-[#F07F1F]">
+            <span className="rounded-full bg-accent/10 px-2.5 py-0.5 text-xs font-semibold text-accent">
               {filteredDestinations.length} tempat
             </span>
           </div>
@@ -184,13 +184,13 @@ export function ExplorePage({
                   type="button"
                   onClick={() => setSelectedId(dest.id)}
                   className={`w-full rounded-2xl p-3 text-left transition-all ${
-                    isSelected ? 'bg-[#FDF2F8] ring-2 ring-[#F07F1F]/30' : 'hover:bg-[#F9FAFB]'
+                    isSelected ? 'bg-[#FDF2F8] ring-2 ring-accent/30' : 'hover:bg-[#F9FAFB]'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex-1 min-w-0">
                       <div className="mb-1 flex items-center gap-2 text-xs">
-                        <span className="rounded-full bg-[#F07F1F]/10 px-1.5 py-0.5 font-semibold text-[#F07F1F]">
+                        <span className="rounded-full bg-accent/10 px-1.5 py-0.5 font-semibold text-accent">
                           {dest.category}
                         </span>
                         {dist !== null && (
@@ -202,7 +202,7 @@ export function ExplorePage({
                       <h3 className="font-bold text-[#14161C] truncate">{dest.name}</h3>
                       <p className="text-xs text-[#6B7280] truncate">{dest.area}</p>
                       {dest.marginNote && (
-                        <p className="mt-1 font-medium text-[#F07F1F] text-xs">
+                        <p className="mt-1 font-medium text-accent text-xs">
                           {dest.marginNote}
                         </p>
                       )}
@@ -210,7 +210,7 @@ export function ExplorePage({
 
                     <div className="flex flex-col items-center gap-1.5">
                       {collected ? (
-                        <div className="rounded-full bg-[#F07F1F] p-1.5 text-white">
+                        <div className="rounded-full bg-accent p-1.5 text-white">
                           <InkCheckNibIcon className="h-3.5 w-3.5" />
                         </div>
                       ) : (
@@ -218,7 +218,7 @@ export function ExplorePage({
                           <InkPinMarkerIcon className="h-3.5 w-3.5" />
                         </div>
                       )}
-                      <span className="text-xs font-semibold text-[#F07F1F]">
+                      <span className="text-xs font-semibold text-accent">
                         {collected ? 'Lihat' : 'Cap'}
                       </span>
                     </div>

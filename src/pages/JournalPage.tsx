@@ -44,7 +44,7 @@ export function JournalPage({
       {/* Empty State */}
       {journal.length === 0 ? (
         <div className="card-soft p-8 text-center border border-[#E5E7EB]">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#F07F1F]/10 text-[#F07F1F] mb-4">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-accent/10 text-accent mb-4">
             <svg className="h-8 w-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
             </svg>
@@ -77,7 +77,7 @@ export function JournalPage({
               >
                 <div className="p-5">
                   <div className="flex items-center gap-2 mb-2 text-xs text-[#6B7280]">
-                    <span className="font-semibold text-[#F07F1F]">
+                    <span className="font-semibold text-accent">
                       Catatan No. {String(journal.length - idx).padStart(2, '0')}
                     </span>
                     <span>•</span>
@@ -91,7 +91,7 @@ export function JournalPage({
                   <h2 className="font-bold text-[#14161C] text-xl mb-2">{dest.name}</h2>
                   <p className="text-sm text-[#6B7280] mb-3">{dest.shortSubtitle}</p>
                   {dest.marginNote && (
-                    <p className="font-medium text-[#F07F1F] text-sm mb-3">"{dest.marginNote}"</p>
+                    <p className="font-medium text-accent text-sm mb-3">"{dest.marginNote}"</p>
                   )}
 
                   <div className="flex items-center justify-between">

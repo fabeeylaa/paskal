@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { AppSettings, UserProfile } from '../types/paskal';
 import { formatIndonesianDate } from '../utils/stampHelpers';
+import { JAKARTA_DESTINATIONS } from '../data/destinations';
 import {
   InkCheckNibIcon,
   InkResetArrowIcon,
@@ -46,6 +47,10 @@ export function ProfilePage({
     window.setTimeout(() => setSavedNotice(false), 2500);
   };
 
+  const stampPercent = totalDestinations
+    ? Math.round((totalStamps / totalDestinations) * 100)
+    : 0;
+
   return (
     <div className="mx-auto max-w-5xl px-4 pt-6 pb-24 sm:px-6 md:pb-14">
       {/* Header */}
@@ -54,36 +59,58 @@ export function ProfilePage({
         <p className="mt-1 text-sm text-[#6B7280]">Kelola data dan pengaturan paspor</p>
       </div>
 
-      {/* Profile Card */}
-      <div className="card-soft p-6">
-        <div className="mb-6 flex items-center gap-3">
-          <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#F07F1F] text-white font-bold text-xl">
-            {profile.name.charAt(0).toUpperCase()}
+      {/* Kartu identitas */}
+      <section className="card-smooth mb-6 overflow-hidden">
+        <div className="flex flex-col gap-5 p-6 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-4">
+            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-accent text-2xl font-bold text-white ring-4 ring-[#EDE3D1] shadow-[0_6px_16px_-4px_rgba(60,40,20,0.35)]">
+              {profile.name.charAt(0).toUpperCase()}
+            </div>
+            <div className="min-w-0">
+              <h2 className="truncate text-lg font-bold text-[#14161C]">{profile.name}</h2>
+              <p className="text-sm text-[#6B7280]">{profile.originCity}</p>
+              <p className="mt-1 text-xs text-[#9CA3AF]">
+                Paspor {profile.passportNumber} · terbit {formatIndonesianDate(profile.issuedAt)}
+              </p>
+            </div>
           </div>
-          <div>
-            <h2 className="font-bold text-[#14161C]">{profile.name}</h2>
-            <p className="text-sm text-[#6B7280]">{profile.originCity}</p>
+
+          <div className="w-full sm:w-56">
+            <div className="flex items-baseline justify-between text-xs">
+              <span className="font-semibold uppercase tracking-wider text-[#6B7280]">Jelajah Jakarta</span>
+              <span className="font-bold text-[#14161C] tabular-nums">{stampPercent}%</span>
+            </div>
+            <div className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-[#EDE3D1]">
+              <div
+                className="h-full rounded-full bg-accent transition-[width] duration-500"
+                style={{ width: `${stampPercent}%` }}
+              />
+            </div>
           </div>
         </div>
 
-        {/* Stats */}
-        <div className="grid grid-cols-3 gap-3 mb-6">
-          <div className="card-smooth p-3 text-center">
-            <div className="text-2xl font-bold text-[#F07F1F]">{totalStamps}</div>
-            <div className="text-xs font-medium text-[#6B7280] mt-1">Tempat Dicap</div>
+        <div className="grid grid-cols-3 divide-x divide-[#E5DAC3] border-t border-[#E5DAC3] bg-[#F7F1E4]">
+          <div className="px-3 py-4 text-center">
+            <div className="text-2xl font-bold text-accent tabular-nums">{totalStamps}</div>
+            <div className="mt-0.5 text-xs font-medium text-[#6B7280]">Tempat Dicap</div>
           </div>
-          <div className="card-smooth p-3 text-center">
-            <div className="text-2xl font-bold text-[#14161C]">{totalDestinations}</div>
-            <div className="text-xs font-medium text-[#6B7280] mt-1">Total Destinasi</div>
+          <div className="px-3 py-4 text-center">
+            <div className="text-2xl font-bold text-[#14161C] tabular-nums">{totalDestinations}</div>
+            <div className="mt-0.5 text-xs font-medium text-[#6B7280]">Total Destinasi</div>
           </div>
-          <div className="card-smooth p-3 text-center">
-            <div className="text-2xl font-bold text-[#14161C]">{unlockedAchievementsCount}</div>
-            <div className="text-xs font-medium text-[#6B7280] mt-1">Lencana</div>
+          <div className="px-3 py-4 text-center">
+            <div className="text-2xl font-bold text-[#14161C] tabular-nums">{unlockedAchievementsCount}</div>
+            <div className="mt-0.5 text-xs font-medium text-[#6B7280]">Lencana</div>
           </div>
         </div>
+      </section>
 
-        {/* Form */}
-        <form onSubmit={handleSaveProfile} className="space-y-4">
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-5">
+        {/* Data diri */}
+        <section className="card-smooth p-6 md:col-span-3">
+          <h3 className="mb-1 font-bold text-[#14161C]">Data Diri</h3>
+          <p className="mb-5 text-xs text-[#6B7280]">Nama dan kota ini tampil di halaman identitas paspor.</p>
+          <form onSubmit={handleSaveProfile} className="space-y-4">
           <div>
             <label className="block text-xs font-semibold text-[#6B7280] mb-1 uppercase tracking-wider">
               Nama Lengkap
@@ -94,7 +121,7 @@ export function ProfilePage({
               maxLength={40}
               value={nameInput}
               onChange={(e) => setNameInput(e.target.value)}
-              className="w-full rounded-xl border border-[#E5E7EB] bg-[#FFFFFF] px-4 py-3 text-sm text-[#14161C] focus:border-[#F07F1F] focus:outline-none focus:ring-2 focus:ring-[#F07F1F]/20 transition-all"
+              className="w-full rounded-xl border border-[#E5E7EB] bg-[#FBF8F2] px-4 py-3 text-sm text-[#14161C] focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20 transition-all"
             />
           </div>
 
@@ -108,7 +135,7 @@ export function ProfilePage({
               maxLength={40}
               value={cityInput}
               onChange={(e) => setCityInput(e.target.value)}
-              className="w-full rounded-xl border border-[#E5E7EB] bg-[#FFFFFF] px-4 py-3 text-sm text-[#14161C] focus:border-[#F07F1F] focus:outline-none focus:ring-2 focus:ring-[#F07F1F]/20 transition-all"
+              className="w-full rounded-xl border border-[#E5E7EB] bg-[#FBF8F2] px-4 py-3 text-sm text-[#14161C] focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20 transition-all"
             />
           </div>
 
@@ -127,14 +154,14 @@ export function ProfilePage({
               </span>
             )}
           </div>
-        </form>
+          </form>
+        </section>
 
-        {/* Settings */}
-        <div className="mt-8 border-t border-[#E5E7EB] pt-6">
-          <h3 className="font-bold text-[#14161C] mb-4">Pengaturan</h3>
+        {/* Pengaturan */}
+        <section className="card-smooth flex flex-col p-6 md:col-span-2">
+          <h3 className="mb-4 font-bold text-[#14161C]">Pengaturan</h3>
 
-          {/* Demo Mode */}
-          <div className="mb-4 flex items-center justify-between">
+          <div className="mb-4 flex items-center justify-between gap-4">
             <div>
               <div className="text-sm font-medium text-[#14161C]">Mode Demo</div>
               <div className="text-xs text-[#6B7280]">Akses semua cap tanpa GPS</div>
@@ -144,8 +171,8 @@ export function ProfilePage({
               role="switch"
               aria-checked={settings.demoMode}
               onClick={() => onUpdateSettings({ demoMode: !settings.demoMode })}
-              className={`relative h-7 w-12 rounded-full transition-colors ${
-                settings.demoMode ? 'bg-[#F07F1F]' : 'bg-[#E5E7EB]'
+              className={`relative h-7 w-12 shrink-0 rounded-full transition-colors ${
+                settings.demoMode ? 'bg-accent' : 'bg-[#E5E7EB]'
               }`}
             >
               <span
@@ -156,8 +183,7 @@ export function ProfilePage({
             </button>
           </div>
 
-          {/* Reduce Motion */}
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-4">
             <div>
               <div className="text-sm font-medium text-[#14161C]">Kurangi Animasi</div>
               <div className="text-xs text-[#6B7280]">Minimalkan gerak dan transisi</div>
@@ -167,8 +193,8 @@ export function ProfilePage({
               role="switch"
               aria-checked={settings.reduceMotion}
               onClick={() => onUpdateSettings({ reduceMotion: !settings.reduceMotion })}
-              className={`relative h-7 w-12 rounded-full transition-colors ${
-                settings.reduceMotion ? 'bg-[#F07F1F]' : 'bg-[#E5E7EB]'
+              className={`relative h-7 w-12 shrink-0 rounded-full transition-colors ${
+                settings.reduceMotion ? 'bg-accent' : 'bg-[#E5E7EB]'
               }`}
             >
               <span
@@ -178,47 +204,69 @@ export function ProfilePage({
               />
             </button>
           </div>
-        </div>
 
-        {/* Reset Data */}
-        <div className="mt-8">
-          {!confirmReset ? (
-            <button
-              type="button"
-              onClick={() => setConfirmReset(true)}
-              className="pill-btn pill-btn-outline border-[#E5E7EB] text-[#6B7280]"
-            >
-              <InkResetArrowIcon className="h-4 w-4" />
-              <span>Hapus Semua Data</span>
-            </button>
-          ) : (
-            <div className="rounded-2xl bg-[#FDF2F8] p-4">
-              <p className="text-sm font-medium text-[#BE123C] mb-3">
-                Hapus seluruh cap, catatan, dan lencana?
-              </p>
-              <div className="flex gap-2">
-                <button
-                  type="button"
-                  onClick={() => {
-                    onResetAllData();
-                    setConfirmReset(false);
-                  }}
-                  className="flex-1 bg-[#F07F1F] px-4 py-2 text-xs font-semibold text-white rounded-xl hover:bg-[#D96B15] transition-colors"
-                >
-                  Ya, Hapus
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setConfirmReset(false)}
-                  className="flex-1 bg-[#FFFFFF] border border-[#E5E7EB] px-4 py-2 text-xs font-semibold text-[#6B7280] rounded-xl hover:bg-[#F9FAFB] transition-colors"
-                >
-                  Batal
-                </button>
+          <div className="min-h-6 flex-1" />
+          <div className="border-t border-[#E5DAC3] pt-5">
+            {!confirmReset ? (
+              <button
+                type="button"
+                onClick={() => setConfirmReset(true)}
+                className="pill-btn pill-btn-outline border-[#E5E7EB] text-[#6B7280]"
+              >
+                <InkResetArrowIcon className="h-4 w-4" />
+                <span>Hapus Semua Data</span>
+              </button>
+            ) : (
+              <div className="rounded-2xl bg-[#FDF2F8] p-4">
+                <p className="text-sm font-medium text-[#BE123C] mb-3">
+                  Hapus seluruh cap, catatan, dan lencana?
+                </p>
+                <div className="flex gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onResetAllData();
+                      setConfirmReset(false);
+                    }}
+                    className="flex-1 bg-accent px-4 py-2 text-xs font-semibold text-white rounded-xl hover:bg-accent-dark transition-colors"
+                  >
+                    Ya, Hapus
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setConfirmReset(false)}
+                    className="flex-1 bg-[#FFFFFF] border border-[#E5E7EB] px-4 py-2 text-xs font-semibold text-[#6B7280] rounded-xl hover:bg-[#F9FAFB] transition-colors"
+                  >
+                    Batal
+                  </button>
+                </div>
               </div>
-            </div>
-          )}
-        </div>
+            )}
+          </div>
+        </section>
       </div>
+
+      {/* Kredit foto */}
+      <details className="card-smooth mt-6 p-6 text-sm">
+        <summary className="cursor-pointer font-bold text-[#14161C]">Kredit Foto</summary>
+        <p className="mt-2 text-xs text-[#6B7280]">
+          Semua foto destinasi adalah foto asli dari Wikimedia Commons dan dipakai sesuai lisensi Creative Commons.
+        </p>
+        <ul className="mt-3 space-y-1.5 text-xs text-[#6B7280]">
+          {JAKARTA_DESTINATIONS.filter((d) => d.photoCredit).map((d) => (
+            <li key={d.id}>
+              <span className="font-semibold text-[#14161C]">{d.name}</span> —{' '}
+              <a href={d.photoCredit!.sourceUrl} target="_blank" rel="noopener noreferrer" className="hover:text-accent hover:underline">
+                {d.photoCredit!.author}
+              </a>
+              ,{' '}
+              <a href={d.photoCredit!.licenseUrl} target="_blank" rel="noopener noreferrer" className="hover:text-accent hover:underline">
+                {d.photoCredit!.license}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </details>
     </div>
   );
 }

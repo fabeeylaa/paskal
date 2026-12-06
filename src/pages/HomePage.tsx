@@ -1,5 +1,6 @@
-import { useState } from 'react';
-import { Achievement, CollectedStamp, Destination, UserProfile } from '../types/paskal';
+import { useMemo, useRef, useState } from 'react';
+import { useLocalStorage } from '../hooks/useLocalStorage';
+import { Achievement, AppRoute, CollectedStamp, Destination, UserProfile } from '../types/paskal';
 import { PASSPORT_TOTAL_SPREADS, formatIndonesianDate } from '../utils/stampHelpers';
 import { PassportScene } from '../components/Passport/PassportScene';
 import { PassportStamp } from '../components/Passport/PassportStamp';
@@ -24,7 +25,13 @@ interface HomePageProps {
   reduceMotion: boolean;
   onGoToExplore: () => void;
   onSelectDestination: (destinationId: string) => void;
+  onNavigate: (route: AppRoute) => void;
 }
+
+const HOME_CATEGORIES = ['Semua', 'Sejarah', 'Kuliner', 'Belanja', 'Budaya', 'Taman'] as const;
+type HomeCategory = (typeof HOME_CATEGORIES)[number];
+
+export const FAVORITES_STORAGE_KEY = 'paskal-favorites';
 
 const SPREAD_LABELS = [
   'Halaman 1–2 · Identitas & Batavia',
@@ -41,8 +48,38 @@ export function HomePage({
   reduceMotion,
   onGoToExplore,
   onSelectDestination,
+  onNavigate,
 }: HomePageProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const [activeCategory, setActiveCategory] = useState<HomeCategory>('Semua');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [favoriteIds, setFavoriteIds] = useLocalStorage<string[]>(FAVORITES_STORAGE_KEY, []);
+  const destinationsSectionRef = useRef<HTMLElement>(null);
+
+  const isFiltering = activeCategory !== 'Semua' || searchQuery.trim() !== '';
+
+  const listedDestinations = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    const filtered = destinations.filter((d) => {
+      if (activeCategory !== 'Semua' && d.category !== activeCategory) return false;
+      if (!q) return true;
+      return [d.name, d.area, d.category, d.shortSubtitle]
+        .some((field) => field.toLowerCase().includes(q));
+    });
+    return isFiltering ? filtered : filtered.slice(0, 6);
+  }, [destinations, activeCategory, searchQuery, isFiltering]);
+
+  const scrollToDestinations = () => {
+    destinationsSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const toggleFavorite = (destinationId: string) => {
+    setFavoriteIds((prev) =>
+      prev.includes(destinationId)
+        ? prev.filter((id) => id !== destinationId)
+        : [...prev, destinationId]
+    );
+  };
   const [spreadIndex, setSpreadIndex] = useState(0);
 
   const visibleDestinations = isOpen
@@ -73,7 +110,8 @@ export function HomePage({
           <div className="flex items-center gap-3">
             <button
               type="button"
-              className="flex h-10 w-10 items-center justify-center rounded-full bg-[#FFFFFF] text-[#6B7280] shadow-sm hover:text-[#F07F1F] hover:shadow-md hover:scale-105 transition-all"
+              onClick={() => onNavigate('journal')}
+              className="flex h-10 w-10 items-center justify-center rounded-full bg-[#FFFFFF] text-[#6B7280] shadow-sm hover:text-accent hover:shadow-md hover:scale-105 transition-all"
               aria-label="Notifikasi"
             >
               <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -82,7 +120,8 @@ export function HomePage({
             </button>
             <button
               type="button"
-              className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F07F1F] text-white shadow-sm hover:bg-[#D96B15] hover:shadow-md hover:scale-105 transition-all"
+              onClick={() => onNavigate('profile')}
+              className="flex h-10 w-10 items-center justify-center rounded-full bg-accent text-white shadow-sm hover:bg-accent-dark hover:shadow-md hover:scale-105 transition-all"
               aria-label="Profil"
             >
               <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -102,8 +141,9 @@ export function HomePage({
           </div>
           <button
             type="button"
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F07F1F] text-white shadow-sm hover:bg-[#D96B15] hover:scale-105 transition-all"
-            aria-label="Filter"
+            onClick={onGoToExplore}
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-accent text-white shadow-sm hover:bg-accent-dark hover:scale-105 transition-all"
+            aria-label="Filter di peta"
           >
             <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
@@ -112,29 +152,51 @@ export function HomePage({
         </div>
 
         {/* Search Bar */}
-        <div className="relative">
+        <form
+          role="search"
+          className="relative"
+          onSubmit={(e) => {
+            e.preventDefault();
+            scrollToDestinations();
+          }}
+        >
           <input
             type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            aria-label="Cari tempat"
             placeholder="Cari tempat, kuliner, atau landmark..."
-            className="w-full rounded-full border-0 border-b-2 border-[#E5E7EB] bg-[#FFFFFF] py-3 pl-4 pr-12 text-sm text-[#14161C] placeholder-[#9CA3AF] focus:border-[#F07F1F] focus:outline-none focus:ring-0 shadow-sm"
+            className="w-full rounded-full border-0 border-b-2 border-[#E5E7EB] bg-[#FFFFFF] py-3 pl-4 pr-12 text-sm text-[#14161C] placeholder-[#9CA3AF] focus:border-accent focus:outline-none focus:ring-0 shadow-sm"
           />
-          <svg className="absolute right-4 top-3.5 h-5 w-5 text-[#9CA3AF]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-          </svg>
-        </div>
+          <button type="submit" aria-label="Cari" className="absolute right-4 top-3.5 text-[#9CA3AF] hover:text-accent">
+            <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </button>
+        </form>
 
         {/* Category Chips */}
-        <div className="mt-4 overflow-x-auto pb-2 scrollbar-hide">
+        <div className="-mx-2 mt-3 overflow-x-auto px-2 pt-1 pb-3 scrollbar-hide">
           <div className="flex gap-2">
-            {['Semua', 'Sejarah', 'Kuliner', 'Belanja', 'Budaya', 'Taman'].map((category) => (
-              <button
-                key={category}
-                type="button"
-                className="category-chip category-chip-default whitespace-nowrap"
-              >
-                {category}
-              </button>
-            ))}
+            {HOME_CATEGORIES.map((category) => {
+              const active = activeCategory === category;
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => {
+                    setActiveCategory(category);
+                    scrollToDestinations();
+                  }}
+                  className={`category-chip whitespace-nowrap ${
+                    active ? 'category-chip-active' : 'category-chip-default'
+                  }`}
+                >
+                  {category}
+                </button>
+              );
+            })}
           </div>
         </div>
       </header>
@@ -228,31 +290,44 @@ export function HomePage({
       </section>
 
       {/* Popular Destinations */}
-      <section aria-label="Destinasi Populer" className="mb-8">
+      <section ref={destinationsSectionRef} aria-label="Destinasi Populer" className="mb-8 scroll-mt-20">
         <div className="mb-4 flex items-center justify-between">
           <h2 className="font-brand text-xl font-bold text-[#14161C]">Destinasi Populer</h2>
           <button
             type="button"
             onClick={onGoToExplore}
-            className="text-sm font-semibold text-[#F07F1F] hover:text-[#D96B15]"
+            className="text-sm font-semibold text-accent hover:text-accent-dark"
           >
             Lihat semua
           </button>
         </div>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {destinations.slice(0, 6).map((dest) => {
+          {listedDestinations.length === 0 && (
+            <p className="col-span-full rounded-3xl bg-[#FFFFFF] p-6 text-center text-sm text-[#6B7280]">
+              Belum ada tempat yang cocok. Coba kata kunci atau kategori lain.
+            </p>
+          )}
+          {listedDestinations.map((dest) => {
             const collected = stampMap.get(dest.id);
+            const isFavorite = favoriteIds.includes(dest.id);
             return (
-              <button
+              <div
                 key={dest.id}
-                type="button"
+                role="link"
+                tabIndex={0}
                 onClick={() => onSelectDestination(dest.id)}
-                className="card-smooth flex flex-col overflow-hidden text-left transition-transform hover:-translate-y-1 hover:shadow-lg"
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    onSelectDestination(dest.id);
+                  }
+                }}
+                className="card-smooth lift cursor-pointer flex flex-col overflow-hidden text-left"
               >
                 {/* Illustrated dome scene */}
                 <div className="relative aspect-[4/3] overflow-hidden">
-                  <div className="absolute inset-0 bg-[#F07F1F]/5" />
+                  <div className="absolute inset-0 bg-accent/5" />
                   <DestinationVisual destination={dest} className="h-full w-full object-cover" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
                   
@@ -269,10 +344,16 @@ export function HomePage({
                   {/* Heart button */}
                   <button
                     type="button"
-                    className="absolute right-3 top-3 heart-btn"
-                    aria-label="Simpan"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      toggleFavorite(dest.id);
+                    }}
+                    onKeyDown={(e) => e.stopPropagation()}
+                    aria-pressed={isFavorite}
+                    className={`absolute right-3 top-3 heart-btn ${isFavorite ? 'active' : ''}`}
+                    aria-label={isFavorite ? 'Hapus dari simpanan' : 'Simpan'}
                   >
-                    <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg className="h-4 w-4" fill={isFavorite ? 'currentColor' : 'none'} stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
                     </svg>
                   </button>
@@ -288,7 +369,7 @@ export function HomePage({
                 {/* Content */}
                 <div className="flex flex-1 flex-col p-4">
                   <div className="flex items-center gap-1.5 mb-1">
-                    <span className="text-[10px] uppercase tracking-wider font-semibold text-[#F07F1F]">
+                    <span className="text-[10px] uppercase tracking-wider font-semibold text-accent">
                       {dest.category}
                     </span>
                     <span className="h-px w-1 bg-[#E5E7EB]" />
@@ -301,10 +382,10 @@ export function HomePage({
 
                   {/* Date/Status */}
                   <div className="flex items-center justify-between text-xs font-medium">
-                    <span className={collected ? 'text-[#F07F1F]' : 'text-[#9CA3AF]'}>
+                    <span className={collected ? 'text-accent' : 'text-[#9CA3AF]'}>
                       {collected ? 'Sudah dicap' : 'Belum dicap'}
                     </span>
-                    <span className="flex items-center gap-1 text-[#F07F1F] hover:underline">
+                    <span className="flex items-center gap-1 text-accent hover:underline">
                       Lihat detail
                       <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
@@ -312,7 +393,7 @@ export function HomePage({
                     </span>
                   </div>
                 </div>
-              </button>
+              </div>
             );
           })}
         </div>
@@ -323,7 +404,7 @@ export function HomePage({
         <div className="card-soft p-4">
           <div className="flex items-center justify-between mb-3">
             <h3 className="font-bold text-[#14161C]">Kemajuanmu</h3>
-            <span className="text-xs font-semibold text-[#F07F1F]">
+            <span className="text-xs font-semibold text-accent">
               {stamps.length} dari {destinations.length} tempat
             </span>
           </div>

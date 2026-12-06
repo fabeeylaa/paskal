@@ -42,25 +42,17 @@ export function BottomNavigation({ currentRoute, onNavigate }: BottomNavigationP
               type="button"
               onClick={() => onNavigate(route)}
               aria-current={isActive ? 'page' : undefined}
-              className={`relative flex h-full flex-col items-center justify-center gap-1.5 transition-colors ${
-                isActive ? 'text-[#F07F1F]' : 'text-[#6B7280]'
+              className={`nav-tab relative flex h-full flex-col items-center justify-center gap-1.5 transition-colors ${
+                isActive ? 'text-accent' : 'text-[#6B7280]'
               }`}
             >
-              <div
-                className={`relative flex flex-col items-center justify-center transition-transform ${
-                  isActive ? 'scale-110' : 'group-hover:scale-105'
+              {isActive && <span key={`bg-${route}`} className="nav-tab-bg" aria-hidden="true" />}
+              <Icon
+                className={`nav-tab-icon relative h-7 w-7 ${
+                  isActive ? 'text-accent' : 'text-[#9CA3AF]'
                 }`}
-              >
-                <Icon
-                  className={`h-7 w-7 transition-transform ${
-                    isActive ? 'text-[#F07F1F]' : 'text-[#9CA3AF]'
-                  }`}
-                />
-                {isActive && (
-                  <span className="absolute bottom-1 h-1.5 w-1.5 rounded-full bg-[#F07F1F]" />
-                )}
-              </div>
-              <span className={`text-[11px] leading-none transition-colors ${isActive ? 'font-semibold' : 'font-medium'}`}>
+              />
+              <span className={`relative text-[11px] leading-none transition-colors ${isActive ? 'font-semibold' : 'font-medium'}`}>
                 {label}
               </span>
             </button>

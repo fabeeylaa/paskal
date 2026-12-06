@@ -10,7 +10,15 @@ export const JAKARTA_DESTINATIONS: Destination[] = [
     pageNumber: 2,
     marginNote: 'datang pagi sebelum lapangan terik',
     coordinates: { lat: -6.1322, lng: 106.8124 },
-    imageUrl: '/src/assets/images/jakarta_kota_tua_1796481713838.jpg',
+    imageUrl:
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Batavia_Fatahillah_Square%2C_Kota_Tua_Jakarta_01.jpg/1280px-Batavia_Fatahillah_Square%2C_Kota_Tua_Jakarta_01.jpg',
+    photoCredit: {
+      author: 'Aisha Tanduk',
+      license: 'CC BY-SA 4.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Batavia_Fatahillah_Square,_Kota_Tua_Jakarta_01.jpg',
+    },
     shortSubtitle: 'Lapangan batu, sepeda ontel, dan jendela kayu tinggi di bekas pusat Batavia.',
     story:
       'Dahulu dikenal sebagai Oud Batavia sejak abad ke-17, kawasan ini menyimpan gudang tua, kanal lurus, dan jendela kayu besar yang masih bertahan di tengah hiruk-pikuk kota pelabuhan.',
@@ -34,7 +42,15 @@ export const JAKARTA_DESTINATIONS: Destination[] = [
     pageNumber: 2,
     marginNote: 'lonceng tua masih tampak dari pelataran',
     coordinates: { lat: -6.1352, lng: 106.8133 },
-    imageUrl: 'https://images.pexels.com/photos/210019/pexels-photo-210019.jpeg',
+    imageUrl:
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Jakarta_Indonesia_Jakarta-History-Museum-01.jpg/1280px-Jakarta_Indonesia_Jakarta-History-Museum-01.jpg',
+    photoCredit: {
+      author: 'CEphoto, Uwe Aranas',
+      license: 'CC BY-SA 3.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Jakarta_Indonesia_Jakarta-History-Museum-01.jpg',
+    },
     shortSubtitle: 'Bekas balai kota dari tahun 1710 dengan lantai batu dan menara lonceng.',
     story:
       'Selesai dibangun pada tahun 1710 sebagai Stadhuis atau Balai Kota Batavia, gedung ini kini menjadi Museum Sejarah Jakarta. Tangga kayu lebar dan halaman belakangnya menyimpan kisah panjang warga kota.',
@@ -58,7 +74,15 @@ export const JAKARTA_DESTINATIONS: Destination[] = [
     pageNumber: 3,
     marginNote: 'papan nama toko kain dari kayu tua',
     coordinates: { lat: -6.1656, lng: 106.8347 },
-    imageUrl: 'https://images.pexels.com/photos/1828402/pexels-photo-1828402.jpeg',
+    imageUrl:
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Southern_gate_of_Pasar_Baru_1.jpg/1280px-Southern_gate_of_Pasar_Baru_1.jpg',
+    photoCredit: {
+      author: 'Christophe95',
+      license: 'CC BY-SA 4.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Southern_gate_of_Pasar_Baru_1.jpg',
+    },
     shortSubtitle: 'Di sini, papan nama lama dan toko keluarga masih berdiri berdampingan.',
     story:
       'Dibuka sejak tahun 1820 dengan nama Passer Baroe, lorong belanja ini mempertemukan penjahit jas lawas, toko kain, kedai bakmi lama, dan pelanggan tetap dari generasi ke generasi.',
@@ -82,7 +106,15 @@ export const JAKARTA_DESTINATIONS: Destination[] = [
     pageNumber: 3,
     marginNote: 'kopi tubruk hangat di gang sempit',
     coordinates: { lat: -6.1430, lng: 106.8134 },
-    imageUrl: '/src/assets/images/jakarta_glodok_chinatown_1796481716010.jpg',
+    imageUrl:
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Gateway_to_Glodok_Chinatown%2C_Jakarta.jpg/1280px-Gateway_to_Glodok_Chinatown%2C_Jakarta.jpg',
+    photoCredit: {
+      author: 'RasyaAbhirama13',
+      license: 'CC BY-SA 3.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Gateway_to_Glodok_Chinatown,_Jakarta.jpg',
+    },
     shortSubtitle: 'Bangunan tua, toko obat tradisional, dan aroma kopi dari kedai yang sudah lama berdiri.',
     story:
       'Gang Gloria dan kawasan Petak Sembilan di Glodok merawat tradisi warga peranakan hampir tiga abad. Dari kelenteng tua hingga kedai kopi pagi dan mi kangkung, setiap gangnya terasa akrab.',
@@ -106,7 +138,15 @@ export const JAKARTA_DESTINATIONS: Destination[] = [
     pageNumber: 4,
     marginNote: 'ramai mulai selepas magrib',
     coordinates: { lat: -6.1631, lng: 106.8266 },
-    artworkVariant: 'pecenongan',
+    imageUrl:
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Jalan_Pecenongan_-_panoramio.jpg/1280px-Jalan_Pecenongan_-_panoramio.jpg',
+    photoCredit: {
+      author: 'musnahterinjak',
+      license: 'CC BY-SA 3.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Jalan_Pecenongan_-_panoramio.jpg',
+    },
     shortSubtitle: 'Tenda makan malam di tepi jalan dengan martabak panas dan asap wajan.',
     story:
       'Sejak dekade 1970-an, ruas Jalan Pecenongan hidup setiap petang oleh deretan tenda makan. Loyang martabak manis, hidangan laut peranakan, dan kursi plastik di trotoar menjadi pemandangan akrab warga.',
@@ -130,7 +170,15 @@ export const JAKARTA_DESTINATIONS: Destination[] = [
     pageNumber: 4,
     marginNote: 'soto kaki lima dan buku bekas sejak subuh',
     coordinates: { lat: -6.1748, lng: 106.8421 },
-    artworkVariant: 'pasar-senen',
+    imageUrl:
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Pasar_Senen_-_Proyek_Senen.JPG/1280px-Pasar_Senen_-_Proyek_Senen.JPG',
+    photoCredit: {
+      author: 'Gunawan Kartapranata',
+      license: 'CC BY-SA 4.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Pasar_Senen_-_Proyek_Senen.JPG',
+    },
     shortSubtitle: 'Soto kaki lima dekat stasiun, mulai ramai sejak pagi di samping lapak buku bekas.',
     story:
       'Awalnya hanya dibuka setiap hari Senin pada abad ke-18, Pasar Senen tumbuh menjadi tempat berkumpul seniman sastra tahun 1950-an. Kini pasar kue subuh dan kios buku lawasnya masih berdenyut setiap hari.',
@@ -154,7 +202,15 @@ export const JAKARTA_DESTINATIONS: Destination[] = [
     pageNumber: 5,
     marginNote: 'bangku taman di bawah pohon trembesi',
     coordinates: { lat: -6.1950, lng: 106.8342 },
-    artworkVariant: 'menteng',
+    imageUrl:
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Taman_Suropati_%281%29.jpg/1280px-Taman_Suropati_%281%29.jpg',
+    photoCredit: {
+      author: 'Marwan Mohamad',
+      license: 'CC BY-SA 4.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Taman_Suropati_(1).jpg',
+    },
     shortSubtitle: 'Jalanan teduh berkanopi trembesi dengan rumah tua beratap lebar.',
     story:
       'Dirancang sebagai kawasan taman kota pada awal 1910-an, Menteng dipenuhi pepohonan rindang, Taman Suropati, dan rumah berarsitektur tropis. Banyak tokoh pergerakan nasional pernah menetap dan bertukar pikiran di sini.',
@@ -178,7 +234,15 @@ export const JAKARTA_DESTINATIONS: Destination[] = [
     pageNumber: 5,
     marginNote: 'cari kaset lama di basement square',
     coordinates: { lat: -6.2442, lng: 106.8007 },
-    artworkVariant: 'blok-m',
+    imageUrl:
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Jakarta_Blok_M_Melawai_Street.jpg/1280px-Jakarta_Blok_M_Melawai_Street.jpg',
+    photoCredit: {
+      author: 'VulcanSphere',
+      license: 'CC BY 4.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by/4.0',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Jakarta_Blok_M_Melawai_Street.jpg',
+    },
     shortSubtitle: 'Lorong kedai Melawai, toko kaset lawas, dan bangku tempat orang singgah sore hari.',
     story:
       'Bagian dari kota baru Kebayoran Baru tahun 1950-an, Blok M terus menjadi titik temu lintas generasi di selatan Jakarta. Dari toko piringan hitam dan buku kecil hingga sudut makan malam di Melawai.',
@@ -202,7 +266,15 @@ export const JAKARTA_DESTINATIONS: Destination[] = [
     pageNumber: 6,
     marginNote: 'paling tenang saat pagi hari',
     coordinates: { lat: -6.1754, lng: 106.8272 },
-    imageUrl: '/src/assets/images/jakarta_monas_monument_1796481715377.jpg',
+    imageUrl:
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Monumen_Nasional%2C_Jakarta%2C_Indonesia.jpg/1280px-Monumen_Nasional%2C_Jakarta%2C_Indonesia.jpg',
+    photoCredit: {
+      author: 'Ramayoni',
+      license: 'CC BY-SA 4.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Monumen_Nasional,_Jakarta,_Indonesia.jpg',
+    },
     shortSubtitle: 'Tugu batu menjulang di tengah lapangan luas tempat warga berjalan pagi.',
     story:
       'Berdiri setinggi 132 meter di Lapangan Medan Merdeka sejak pembangunan tahun 1961, Monumen Nasional menjadi penanda cakrawala pusat kota dan ruang terbuka tempat warga berkumpul setiap akhir pekan.',
@@ -226,7 +298,15 @@ export const JAKARTA_DESTINATIONS: Destination[] = [
     pageNumber: 6,
     marginNote: 'ruang baca tenang di lantai atas',
     coordinates: { lat: -6.1900, lng: 106.8389 },
-    imageUrl: 'https://images.pexels.com/photos/1774545/pexels-photo-1774545.jpeg',
+    imageUrl:
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Plaza_Taman_Ismail_Marzuki.jpg/1280px-Plaza_Taman_Ismail_Marzuki.jpg',
+    photoCredit: {
+      author: 'RasyaAbhirama13',
+      license: 'CC BY-SA 3.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0',
+      sourceUrl:
+        'https://commons.wikimedia.org/wiki/File:Plaza_Taman_Ismail_Marzuki.jpg',
+    },
     shortSubtitle: 'Gedung pertunjukan, ruang baca tenang, dan pelataran teduh di Cikini.',
     story:
       'Diresmikan pada tahun 1968 di bekas kebun Cikini milik Raden Saleh, Taman Ismail Marzuki menjadi rumah bagi pementasan teater, diskusi sastra, pemutaran film, dan perpustakaan umum warga Jakarta.',

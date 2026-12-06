@@ -15,20 +15,20 @@ const ROMAN_NUMERALS: Record<string, string> = {
 };
 
 /**
- * Builds a flat vector-style Leaflet divIcon with orange accent for visited/unvisited markers.
+ * Builds a flat vector-style Leaflet divIcon with accent colour for visited/unvisited markers.
  */
 export function createDestinationMarkerIcon(
   destination: Destination,
   visited: boolean,
   isSelected: boolean
 ): L.DivIcon {
-  const ringColor = visited ? '#F07F1F' : '#6B7280';
+  const ringColor = visited ? '#B5432F' : '#6B7280';
   const fillBg = visited ? '#FFFFFF' : '#FFFFFF';
-  const textColor = visited ? '#F07F1F' : '#6B7280';
+  const textColor = visited ? '#B5432F' : '#6B7280';
   const size = isSelected ? 44 : 36;
   const roman = ROMAN_NUMERALS[destination.id] ?? '•';
   const scaleShadow = isSelected
-    ? 'box-shadow: 0 4px 12px rgba(240, 127, 31, 0.4); transform: scale(1.08);'
+    ? 'box-shadow: 0 4px 12px rgba(181, 67, 47, 0.4); transform: scale(1.08);'
     : 'box-shadow: 0 2px 6px rgba(20, 22, 28, 0.18);';
 
   const html = `
@@ -69,9 +69,9 @@ export function createUserLocationIcon(): L.DivIcon {
       width: 24px;
       height: 24px;
       border-radius: 9999px;
-      background: #F07F1F;
+      background: #B5432F;
       border: 3px solid #FFFFFF;
-      box-shadow: 0 2px 8px rgba(240, 127, 31, 0.5);
+      box-shadow: 0 2px 8px rgba(181, 67, 47, 0.5);
     "></div>
   `;
 

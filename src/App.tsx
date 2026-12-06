@@ -51,7 +51,8 @@ export default function App() {
   useEffect(() => {
     document.body.dataset.route = route;
     document.body.dataset.stamps = String(state.stamps.length);
-  }, [route, state.stamps.length]);
+    document.body.dataset.reduceMotion = String(effectiveReduceMotion);
+  }, [route, state.stamps.length, effectiveReduceMotion]);
 
   const navigateTo = useCallback((nextRoute: AppRoute) => {
     setRoute(nextRoute);
@@ -144,6 +145,7 @@ export default function App() {
               reduceMotion={effectiveReduceMotion}
               onGoToExplore={() => navigateTo('explore')}
               onSelectDestination={handleSelectDestination}
+              onNavigate={navigateTo}
             />
           )}
 

@@ -12,7 +12,12 @@ export interface DestinationStampConfig {
   baseAngle: number;
 }
 
-export type ArtworkVariant = 'pecenongan' | 'pasar-senen' | 'menteng' | 'blok-m';
+export interface PhotoCredit {
+  author: string;
+  license: string;
+  licenseUrl: string;
+  sourceUrl: string;
+}
 
 export interface Destination {
   id: string;
@@ -25,7 +30,8 @@ export interface Destination {
     lng: number;
   };
   imageUrl?: string;
-  artworkVariant?: ArtworkVariant;
+  /** Kredit foto asli (Wikimedia Commons) yang wajib ditampilkan sesuai lisensinya */
+  photoCredit?: PhotoCredit;
   shortSubtitle: string;
   story: string;
   locationDescription: string;

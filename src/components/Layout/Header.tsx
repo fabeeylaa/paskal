@@ -36,11 +36,11 @@ export function Header({
           onClick={() => onNavigate('passport')}
           className="group flex shrink-0 flex-col items-start text-left whitespace-nowrap"
         >
-          <span className="text-[9px] font-semibold uppercase leading-none tracking-[0.22em] text-[#F07F1F]">
+          <span className="text-[9px] font-semibold uppercase leading-none tracking-[0.22em] text-accent">
             PASPOR LOKAL
           </span>
           <span
-            className={`mt-0.5 font-brand text-[20px] font-bold leading-none tracking-[0.03em] text-[#14161C] transition-colors group-hover:text-[#F07F1F] ${
+            className={`mt-0.5 font-brand text-[20px] font-bold leading-none tracking-[0.03em] text-[#14161C] transition-colors group-hover:text-accent ${
               brandFontReady ? 'opacity-100' : 'opacity-0'
             }`}
           >
@@ -58,15 +58,15 @@ export function Header({
                 type="button"
                 onClick={() => onNavigate(route)}
                 aria-current={isActive ? 'page' : undefined}
-                className={`relative inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-medium transition-colors whitespace-nowrap ${
+                className={`nav-pill relative inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-medium whitespace-nowrap ${
                   isActive
-                    ? 'bg-[#F07F1F]/10 text-[#F07F1F]'
+                    ? 'bg-accent/10 text-accent'
                     : 'text-[#6B7280] hover:text-[#14161C] hover:bg-[#F9FAFB]'
                 }`}
               >
                 <span>{label}</span>
                 {isActive && (
-                  <span className="absolute bottom-1 h-1 w-1 rounded-full bg-[#F07F1F]" />
+                  <span className="nav-dot absolute bottom-1 h-1 w-1 rounded-full bg-accent" />
                 )}
               </button>
             );
@@ -76,13 +76,13 @@ export function Header({
         {/* Progress Counter */}
         <div className="flex shrink-0 items-center gap-2">
           <div className="rounded-full bg-[#F9FAFB] px-3 py-1.5 text-xs font-medium text-[#6B7280]">
-            <span className="font-semibold text-[#F07F1F] tabular-nums">
+            <span className="font-semibold text-accent tabular-nums">
               {collectedCount}
             </span>{' '}
             dari {totalCount} Cap
           </div>
           {demoMode && (
-            <span className="rounded-full bg-[#F07F1F] px-2.5 py-0.5 text-[10px] font-bold text-white uppercase tracking-wider">
+            <span className="rounded-full bg-accent px-2.5 py-0.5 text-[10px] font-bold text-white uppercase tracking-wider">
               Demo
             </span>
           )}
