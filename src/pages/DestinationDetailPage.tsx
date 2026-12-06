@@ -32,6 +32,8 @@ interface DestinationDetailPageProps {
   onStampHere: (destinationId: string) => void;
   onBackToExplore: () => void;
   onGoToPassport: () => void;
+  journalCount: number;
+  onWriteJournal: () => void;
 }
 
 export function DestinationDetailPage({
@@ -46,6 +48,8 @@ export function DestinationDetailPage({
   onStampHere,
   onBackToExplore,
   onGoToPassport,
+  journalCount,
+  onWriteJournal,
 }: DestinationDetailPageProps) {
   const distanceMeters = userCoords
     ? calculateDistanceMeters(
@@ -240,6 +244,21 @@ export function DestinationDetailPage({
               {label}
             </a>
           ))}
+        </div>
+
+        {/* Catatan perjalanan */}
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#FFFFFF] p-4 shadow-sm">
+          <div>
+            <div className="text-sm font-semibold text-[#14161C]">Catatan Perjalanan</div>
+            <div className="text-xs text-[#6B7280]">
+              {journalCount > 0
+                ? `Kamu punya ${journalCount} catatan untuk tempat ini.`
+                : 'Belum ada catatan untuk tempat ini.'}
+            </div>
+          </div>
+          <button type="button" onClick={onWriteJournal} className="pill-btn pill-btn-outline">
+            Tulis Catatan
+          </button>
         </div>
 
         {/* Author */}

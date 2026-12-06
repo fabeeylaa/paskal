@@ -6,6 +6,7 @@ import {
   AppRoute,
   AppSettings,
   CollectedStamp,
+  JournalEntryInput,
   PasKalState,
   UserProfile,
 } from './types/paskal';
@@ -15,6 +16,7 @@ import {
   getCollectedStamp,
   PASKAL_STORAGE_KEY,
 } from './utils/stampHelpers';
+import { createJournalEntry, deleteJournalEntry, updateJournalEntry } from './utils/journalCrud';
 import { useLocalStorage } from './hooks/useLocalStorage';
 import { useGeolocation } from './hooks/useGeolocation';
 import { useReducedMotion } from './hooks/useReducedMotion';
@@ -44,6 +46,7 @@ export default function App() {
     JAKARTA_DESTINATIONS[0].id
   );
   const [stampModal, setStampModal] = useState<ActiveStampModalState | null>(null);
+  const [journalDraftDestinationId, setJournalDraftDestinationId] = useState<string | null>(null);
 
   const { coords, status: geoStatus, errorMessage: geoError, requestLocation } = useGeolocation();
   const effectiveReduceMotion = useReducedMotion(state.settings.reduceMotion);
@@ -101,6 +104,30 @@ export default function App() {
       }));
     },
     [setState]
+  );
+
+  const handleCreateJournalEntry = useCallback(
+    (input: JournalEntryInput) => setState((prev) => createJournalEntry(prev, input).nextState),
+    [setState]
+  );
+
+  const handleUpdateJournalEntry = useCallback(
+    (entryId: string, input: JournalEntryInput) =>
+      setState((prev) => updateJournalEntry(prev, entryId, input)),
+    [setState]
+  );
+
+  const handleDeleteJournalEntry = useCallback(
+    (entryId: string) => setState((prev) => deleteJournalEntry(prev, entryId)),
+    [setState]
+  );
+
+  const handleWriteJournalFor = useCallback(
+    (destinationId: string) => {
+      setJournalDraftDestinationId(destinationId);
+      navigateTo('journal');
+    },
+    [navigateTo]
   );
 
   const handleResetAllData = useCallback(() => {
@@ -174,6 +201,8 @@ export default function App() {
               onStampHere={handleStampHere}
               onBackToExplore={() => navigateTo('explore')}
               onGoToPassport={() => navigateTo('passport')}
+              journalCount={state.journal.filter((e) => e.destinationId === activeDestination.id).length}
+              onWriteJournal={() => handleWriteJournalFor(activeDestination.id)}
             />
           )}
 
@@ -190,6 +219,11 @@ export default function App() {
               destinations={JAKARTA_DESTINATIONS}
               stamps={state.stamps}
               journal={state.journal}
+              draftDestinationId={journalDraftDestinationId}
+              onDraftConsumed={() => setJournalDraftDestinationId(null)}
+              onCreateEntry={handleCreateJournalEntry}
+              onUpdateEntry={handleUpdateJournalEntry}
+              onDeleteEntry={handleDeleteJournalEntry}
               onGoToExplore={() => navigateTo('explore')}
               onSelectDestination={handleSelectDestination}
             />

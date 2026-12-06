@@ -591,3 +591,26 @@ body[data-reduce-motion='true'] :is(.category-chip-active, .heart-btn.active svg
     animation: none !important;
   }
 }
+
+/* Bintang penilaian di formulir catatan */
+.star-btn {
+  transition: transform 0.2s var(--ease-spring), color 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.star-btn:hover {
+  transform: scale(1.15);
+}
+.star-btn:active {
+  transform: scale(0.85);
+  transition-duration: 0.08s;
+}
+body[data-reduce-motion='true'] .star-btn,
+body[data-reduce-motion='true'] .star-btn:is(:hover, :active) {
+  transform: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .star-btn,
+  .star-btn:is(:hover, :active) {
+    transform: none !important;
+  }
+}

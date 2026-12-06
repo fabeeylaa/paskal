@@ -55,7 +55,25 @@ export interface JournalEntry {
   destinationId: string;
   visitedAt: string; // ISO timestamp
   verifiedViaDemo: boolean;
+  /** Judul singkat catatan (opsional) */
+  title?: string;
+  /** Isi catatan perjalanan yang ditulis pengguna */
   note?: string;
+  /** Penilaian 1–5 (opsional) */
+  rating?: number;
+  /** true bila dibuat lewat tombol "Tulis Catatan", bukan otomatis saat mengecap */
+  manual?: boolean;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+/** Data yang diisi lewat formulir catatan (tambah / edit) */
+export interface JournalEntryInput {
+  destinationId: string;
+  visitedAt: string;
+  title: string;
+  note: string;
+  rating: number | null;
 }
 
 export type BadgeTier = 'bronze' | 'silver' | 'gold' | 'heritage';

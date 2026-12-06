@@ -83,3 +83,53 @@ test('evaluateAchievements unlocks category and multi-destination badges accurat
   assert.ok(unlocked.includes('halfway-pioneer'));
   assert.equal(unlocked.includes('jakarta-master'), false);
 });
+
+import {
+  createJournalEntry,
+  deleteJournalEntry,
+  updateJournalEntry,
+  validateJournalInput,
+  hasValidationErrors,
+} from './journalCrud';
+
+test('Journal CRUD: create, update, delete keeps stamps intact', () => {
+  const base = collectStampForDestination(
+    createInitialPasKalState(false),
+    'monas',
+    '2026-12-01T03:00:00.000Z',
+    0.5
+  ).nextState;
+  const input = {
+    destinationId: 'kota-tua',
+    visitedAt: '2026-12-03T05:00:00.000Z',
+    title: 'Sore di Fatahillah',
+    note: 'Naik sepeda ontel keliling lapangan.',
+    rating: 5,
+  };
+  const { nextState: created, entry } = createJournalEntry(base, input, '2026-12-03T06:00:00.000Z');
+  assert.equal(created.journal.length, 2);
+  assert.equal(created.journal[0].id, entry.id, 'newest visit first');
+  assert.equal(entry.manual, true);
+
+  const updated = updateJournalEntry(created, entry.id, { ...input, note: 'Ubah isi', rating: 3 });
+  const edited = updated.journal.find((e) => e.id === entry.id)!;
+  assert.equal(edited.note, 'Ubah isi');
+  assert.equal(edited.rating, 3);
+
+  const deleted = deleteJournalEntry(updated, entry.id);
+  assert.equal(deleted.journal.length, 1);
+  assert.equal(deleted.stamps.length, 1, 'stamps are not removed with notes');
+});
+
+test('Journal validation rejects empty note and missing destination', () => {
+  const errors = validateJournalInput({
+    destinationId: '',
+    visitedAt: '2026-12-03T05:00:00.000Z',
+    title: '',
+    note: '   ',
+    rating: null,
+  });
+  assert.ok(hasValidationErrors(errors));
+  assert.ok(errors.destinationId);
+  assert.ok(errors.note);
+});
