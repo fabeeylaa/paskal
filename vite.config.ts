@@ -2,13 +2,21 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
-import {defineConfig} from 'vite';
+import {defineConfig, loadEnv} from 'vite';
+import {apiDevServer} from './scripts/vite-api-dev';
 
-export default defineConfig(() => {
+export default defineConfig(({mode}) => {
+  // Isi .env (DATABASE_URL, JWT_SECRET) dipakai backend saat `npm run dev`.
+  // Variabel ini TIDAK dikirim ke browser karena tidak berawalan VITE_.
+  for (const [key, value] of Object.entries(loadEnv(mode, process.cwd(), ''))) {
+    if (process.env[key] === undefined) process.env[key] = value;
+  }
   return {
     plugins: [
       react(),
       tailwindcss(),
+      // Menjalankan folder api/ saat dev lokal (di Vercel otomatis).
+      apiDevServer(),
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.

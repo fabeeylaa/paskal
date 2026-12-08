@@ -3,7 +3,8 @@ import { JournalEntry, JournalEntryInput, PasKalState } from '../types/paskal';
 /**
  * Operasi CRUD Catatan Perjalanan.
  * Semua fungsi murni: menerima state lama, mengembalikan state baru.
- * Penyimpanan ke localStorage dilakukan otomatis oleh useLocalStorage di App.
+ * Validasinya dipakai formulir Catatan. Data disimpan ke database lewat
+ * src/lib/api.ts (backend: api/catatan); fungsi murni di bawah tetap dipakai tes.
  */
 
 export const JOURNAL_TITLE_MAX = 60;

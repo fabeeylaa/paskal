@@ -14,9 +14,12 @@ interface ProfilePageProps {
   totalStamps: number;
   totalDestinations: number;
   unlockedAchievementsCount: number;
-  onUpdateProfile: (next: Partial<UserProfile>) => void;
+  /** Disimpan ke database; Promise ditolak bila gagal */
+  onUpdateProfile: (next: Partial<UserProfile>) => Promise<void>;
   onUpdateSettings: (next: Partial<AppSettings>) => void;
-  onResetAllData: () => void;
+  onResetAllData: () => Promise<void>;
+  email: string;
+  onLogout: () => void;
 }
 
 export function ProfilePage({
@@ -28,23 +31,35 @@ export function ProfilePage({
   onUpdateProfile,
   onUpdateSettings,
   onResetAllData,
+  email,
+  onLogout,
 }: ProfilePageProps) {
   const [nameInput, setNameInput] = useState(profile.name);
   const [cityInput, setCityInput] = useState(profile.originCity);
   const [savedNotice, setSavedNotice] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
+  const [savingProfile, setSavingProfile] = useState(false);
+  const [resetting, setResetting] = useState(false);
+  const [loggingOut, setLoggingOut] = useState(false);
 
-  const handleSaveProfile = (e: React.FormEvent) => {
+  const handleSaveProfile = async (e: React.FormEvent) => {
     e.preventDefault();
     const trimmedName = nameInput.trim();
     const trimmedCity = cityInput.trim();
-    if (!trimmedName || !trimmedCity) return;
-    onUpdateProfile({
-      name: trimmedName,
-      originCity: trimmedCity,
-    });
-    setSavedNotice(true);
-    window.setTimeout(() => setSavedNotice(false), 2500);
+    if (!trimmedName || !trimmedCity || savingProfile) return;
+    setSavingProfile(true);
+    try {
+      await onUpdateProfile({
+        name: trimmedName,
+        originCity: trimmedCity,
+      });
+      setSavedNotice(true);
+      window.setTimeout(() => setSavedNotice(false), 2500);
+    } catch {
+      // Pesan error sudah ditampilkan oleh App
+    } finally {
+      setSavingProfile(false);
+    }
   };
 
   const stampPercent = totalDestinations
@@ -142,9 +157,10 @@ export function ProfilePage({
           <div className="flex items-center justify-between gap-3">
             <button
               type="submit"
-              className="pill-btn pill-btn-primary"
+              disabled={savingProfile}
+              className="pill-btn pill-btn-primary disabled:cursor-wait disabled:opacity-70"
             >
-              Simpan Perubahan
+              {savingProfile ? 'Menyimpan…' : 'Simpan Perubahan'}
             </button>
 
             {savedNotice && (
@@ -219,18 +235,21 @@ export function ProfilePage({
             ) : (
               <div className="rounded-2xl bg-[#FDF2F8] p-4">
                 <p className="text-sm font-medium text-[#BE123C] mb-3">
-                  Hapus seluruh cap, catatan, dan lencana?
+                  Hapus seluruh cap, catatan, favorit, dan lencana dari akunmu? Ini tidak bisa dibatalkan.
                 </p>
                 <div className="flex gap-2">
                   <button
                     type="button"
-                    onClick={() => {
-                      onResetAllData();
+                    disabled={resetting}
+                    onClick={async () => {
+                      setResetting(true);
+                      await onResetAllData();
+                      setResetting(false);
                       setConfirmReset(false);
                     }}
-                    className="flex-1 bg-accent px-4 py-2 text-xs font-semibold text-white rounded-xl hover:bg-accent-dark transition-colors"
+                    className="flex-1 bg-accent px-4 py-2 text-xs font-semibold text-white rounded-xl hover:bg-accent-dark transition-colors disabled:cursor-wait disabled:opacity-70"
                   >
-                    Ya, Hapus
+                    {resetting ? 'Menghapus…' : 'Ya, Hapus'}
                   </button>
                   <button
                     type="button"
@@ -245,6 +264,28 @@ export function ProfilePage({
           </div>
         </section>
       </div>
+
+      {/* Akun */}
+      <section className="card-smooth mt-6 flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="min-w-0">
+          <h3 className="font-bold text-[#14161C]">Akun</h3>
+          <p className="mt-1 truncate text-sm text-[#6B7280]">
+            Masuk sebagai <span className="font-semibold text-[#14161C]">{email}</span>
+          </p>
+          <p className="mt-0.5 text-xs text-[#9CA3AF]">Cap, catatan, dan favoritmu tersimpan aman di server.</p>
+        </div>
+        <button
+          type="button"
+          disabled={loggingOut}
+          onClick={() => {
+            setLoggingOut(true);
+            onLogout();
+          }}
+          className="pill-btn pill-btn-outline shrink-0 disabled:opacity-70"
+        >
+          {loggingOut ? 'Keluar…' : 'Keluar'}
+        </button>
+      </section>
 
       {/* Kredit foto */}
       <details className="card-smooth mt-6 p-6 text-sm">

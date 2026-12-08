@@ -10,6 +10,7 @@ import {
   isoToDateInput,
   validateJournalInput,
 } from '../utils/journalCrud';
+import { errorMessage } from '../lib/api';
 import { PassportStamp } from '../components/Passport/PassportStamp';
 import { StampProgressStrip } from '../components/Paper/StampProgressStrip';
 import { InkArrowIcon, InkCompassRoseIcon } from '../components/InkIcons';
@@ -21,9 +22,10 @@ interface JournalPageProps {
   /** Bila diisi, formulir "Tulis Catatan" langsung terbuka untuk tempat ini */
   draftDestinationId: string | null;
   onDraftConsumed: () => void;
-  onCreateEntry: (input: JournalEntryInput) => void;
-  onUpdateEntry: (entryId: string, input: JournalEntryInput) => void;
-  onDeleteEntry: (entryId: string) => void;
+  /** Disimpan ke database; Promise ditolak bila gagal (pesan error ditampilkan di formulir) */
+  onCreateEntry: (input: JournalEntryInput) => Promise<void>;
+  onUpdateEntry: (entryId: string, input: JournalEntryInput) => Promise<void>;
+  onDeleteEntry: (entryId: string) => Promise<void>;
   onGoToExplore: () => void;
   onSelectDestination: (destinationId: string) => void;
 }
@@ -113,6 +115,9 @@ export function JournalPage({
   const [errors, setErrors] = useState<JournalValidationErrors>({});
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
   const [query, setQuery] = useState('');
   const [filterDest, setFilterDest] = useState('semua');
   const editorRef = useRef<HTMLFormElement>(null);
@@ -132,6 +137,7 @@ export function JournalPage({
       rating: null,
     });
     setErrors({});
+    setFormError(null);
     setConfirmDeleteId(null);
   };
 
@@ -145,12 +151,14 @@ export function JournalPage({
       rating: entry.rating ?? null,
     });
     setErrors({});
+    setFormError(null);
     setConfirmDeleteId(null);
   };
 
   const closeEditor = () => {
     setEditor(null);
     setErrors({});
+    setFormError(null);
   };
 
   // Dibuka dari tombol "Tulis Catatan" di halaman detail tempat
@@ -166,8 +174,9 @@ export function JournalPage({
     if (editor) editorRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }, [editor]);
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    if (saving) return;
     const input: JournalEntryInput = {
       destinationId: values.destinationId,
       visitedAt: dateInputToIso(values.date, editor?.mode === 'edit' ? editor.entry.visitedAt : undefined),
@@ -177,23 +186,40 @@ export function JournalPage({
     };
     const nextErrors = validateJournalInput(input);
     setErrors(nextErrors);
+    setFormError(null);
     if (hasValidationErrors(nextErrors)) return;
 
-    if (editor?.mode === 'edit') {
-      onUpdateEntry(editor.entry.id, input);
-      showToast('Perubahan catatan disimpan.');
-    } else {
-      onCreateEntry(input);
-      showToast('Catatan baru ditambahkan.');
+    setSaving(true);
+    try {
+      if (editor?.mode === 'edit') {
+        await onUpdateEntry(editor.entry.id, input);
+        showToast('Perubahan catatan disimpan.');
+      } else {
+        await onCreateEntry(input);
+        showToast('Catatan baru ditambahkan.');
+      }
+      closeEditor();
+    } catch (err) {
+      // Formulir tetap terbuka supaya tulisan tidak hilang
+      setFormError(errorMessage(err));
+    } finally {
+      setSaving(false);
     }
-    closeEditor();
   };
 
-  const handleDelete = (entryId: string) => {
-    onDeleteEntry(entryId);
-    setConfirmDeleteId(null);
-    if (editor?.mode === 'edit' && editor.entry.id === entryId) closeEditor();
-    showToast('Catatan dihapus.');
+  const handleDelete = async (entryId: string) => {
+    if (deletingId) return;
+    setDeletingId(entryId);
+    try {
+      await onDeleteEntry(entryId);
+      setConfirmDeleteId(null);
+      if (editor?.mode === 'edit' && editor.entry.id === entryId) closeEditor();
+      showToast('Catatan dihapus.');
+    } catch (err) {
+      showToast(errorMessage(err));
+    } finally {
+      setDeletingId(null);
+    }
   };
 
   const visibleEntries = useMemo(() => {
@@ -346,9 +372,15 @@ export function JournalPage({
             </div>
           </div>
 
+          {formError && (
+            <p role="alert" className="mt-5 rounded-xl border border-[#F1C9C0] bg-[#FDF1EE] px-4 py-3 text-sm text-[#9A3412]">
+              {formError}
+            </p>
+          )}
+
           <div className="mt-6 flex flex-wrap items-center gap-3">
-            <button type="submit" className="pill-btn pill-btn-primary">
-              {editor.mode === 'edit' ? 'Simpan Perubahan' : 'Simpan Catatan'}
+            <button type="submit" disabled={saving} className="pill-btn pill-btn-primary disabled:cursor-wait disabled:opacity-70">
+              {saving ? 'Menyimpan…' : editor.mode === 'edit' ? 'Simpan Perubahan' : 'Simpan Catatan'}
             </button>
             <button type="button" onClick={closeEditor} className="pill-btn pill-btn-outline">
               Batal
@@ -469,9 +501,10 @@ export function JournalPage({
                       <button
                         type="button"
                         onClick={() => handleDelete(entry.id)}
-                        className="pill-btn pill-btn-primary !py-1.5"
+                        disabled={deletingId === entry.id}
+                        className="pill-btn pill-btn-primary !py-1.5 disabled:cursor-wait disabled:opacity-70"
                       >
-                        Ya, Hapus
+                        {deletingId === entry.id ? 'Menghapus…' : 'Ya, Hapus'}
                       </button>
                       <button
                         type="button"

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { JAKARTA_DESTINATIONS } from './data/destinations';
 import { PASKAL_ACHIEVEMENTS } from './data/achievements';
 import {
@@ -6,18 +6,19 @@ import {
   AppRoute,
   AppSettings,
   CollectedStamp,
+  JournalEntry,
   JournalEntryInput,
   PasKalState,
   UserProfile,
 } from './types/paskal';
 import {
   collectStampForDestination,
-  createInitialPasKalState,
+  evaluateAchievements,
   getCollectedStamp,
-  PASKAL_STORAGE_KEY,
 } from './utils/stampHelpers';
-import { createJournalEntry, deleteJournalEntry, updateJournalEntry } from './utils/journalCrud';
+import { api, ApiError, errorMessage, Pengguna } from './lib/api';
 import { useLocalStorage } from './hooks/useLocalStorage';
+import { usePasKalData } from './hooks/usePasKalData';
 import { useGeolocation } from './hooks/useGeolocation';
 import { useReducedMotion } from './hooks/useReducedMotion';
 import { Header } from './components/Layout/Header';
@@ -37,16 +38,50 @@ interface ActiveStampModalState {
   unlockedAchievements: Achievement[];
 }
 
-export default function App() {
-  const [state, setState] = useLocalStorage<PasKalState>(PASKAL_STORAGE_KEY, () =>
-    createInitialPasKalState(false)
-  );
+interface AppProps {
+  pengguna: Pengguna;
+  onPenggunaChange: (pengguna: Pengguna) => void;
+  onLogout: () => void;
+  onSessionExpired: () => void;
+}
+
+/** Pengaturan tampilan disimpan per perangkat (bukan di database). */
+const SETTINGS_STORAGE_KEY = 'paskal_pengaturan_v1';
+const DEFAULT_SETTINGS: AppSettings = { demoMode: false, reduceMotion: false };
+
+function sortJournal(entries: JournalEntry[]): JournalEntry[] {
+  return [...entries].sort((a, b) => Date.parse(b.visitedAt) - Date.parse(a.visitedAt));
+}
+
+export default function App({ pengguna, onPenggunaChange, onLogout, onSessionExpired }: AppProps) {
+  const { data, setData, status: dataStatus, error: dataError, reload } = usePasKalData(onSessionExpired);
+  const [settings, setSettings] = useLocalStorage<AppSettings>(SETTINGS_STORAGE_KEY, DEFAULT_SETTINGS);
   const [route, setRoute] = useState<AppRoute>('passport');
   const [selectedDestinationId, setSelectedDestinationId] = useState<string>(
     JAKARTA_DESTINATIONS[0].id
   );
   const [stampModal, setStampModal] = useState<ActiveStampModalState | null>(null);
   const [journalDraftDestinationId, setJournalDraftDestinationId] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
+  const noticeTimer = useRef<number | undefined>(undefined);
+  const stampInFlight = useRef(false);
+
+  // Profil diambil dari akun; lencana dihitung ulang dari cap yang tersimpan.
+  const state: PasKalState = useMemo(() => {
+    const profile: UserProfile = {
+      name: pengguna.nama,
+      originCity: pengguna.kotaAsal,
+      passportNumber: pengguna.nomorPaspor,
+      issuedAt: pengguna.dibuatPada,
+    };
+    return {
+      profile,
+      stamps: data.stamps,
+      journal: data.journal,
+      unlockedAchievementIds: evaluateAchievements(data.stamps),
+      settings: { ...DEFAULT_SETTINGS, ...settings },
+    };
+  }, [pengguna, data.stamps, data.journal, settings]);
 
   const { coords, status: geoStatus, errorMessage: geoError, requestLocation } = useGeolocation();
   const effectiveReduceMotion = useReducedMotion(state.settings.reduceMotion);
@@ -56,6 +91,23 @@ export default function App() {
     document.body.dataset.stamps = String(state.stamps.length);
     document.body.dataset.reduceMotion = String(effectiveReduceMotion);
   }, [route, state.stamps.length, effectiveReduceMotion]);
+
+  useEffect(() => () => window.clearTimeout(noticeTimer.current), []);
+
+  const showNotice = useCallback((message: string) => {
+    setNotice(message);
+    window.clearTimeout(noticeTimer.current);
+    noticeTimer.current = window.setTimeout(() => setNotice(null), 4000);
+  }, []);
+
+  /** 401 = sesi habis → kembali ke halaman Masuk. Selain itu tampilkan pesan. */
+  const reportError = useCallback(
+    (err: unknown) => {
+      if (err instanceof ApiError && err.status === 401) onSessionExpired();
+      else showNotice(errorMessage(err));
+    },
+    [onSessionExpired, showNotice]
+  );
 
   const navigateTo = useCallback((nextRoute: AppRoute) => {
     setRoute(nextRoute);
@@ -69,57 +121,130 @@ export default function App() {
   }, []);
 
   const handleStampHere = useCallback(
-    (destinationId: string) => {
+    async (destinationId: string) => {
+      if (stampInFlight.current) return;
       const result = collectStampForDestination(state, destinationId);
       if (!result.added || !result.newStamp) return;
 
-      setState(result.nextState);
-      const newlyUnlocked = PASKAL_ACHIEVEMENTS.filter((a) =>
-        result.newlyUnlockedAchievementIds.includes(a.id)
-      );
-      setStampModal({
-        destinationId,
-        stamp: result.newStamp,
-        unlockedAchievements: newlyUnlocked,
-      });
+      stampInFlight.current = true;
+      try {
+        const { newStamp } = result;
+        const saved = await api.cap.tambah({
+          destinationId,
+          rotationDeg: newStamp.rotationDeg,
+          offsetX: newStamp.offsetX,
+          offsetY: newStamp.offsetY,
+          inkOpacity: newStamp.inkOpacity,
+          verifiedViaDemo: newStamp.verifiedViaDemo,
+        });
+        setData((prev) => ({
+          ...prev,
+          stamps: [...prev.stamps.filter((s) => s.destinationId !== destinationId), saved.cap],
+          journal: sortJournal([saved.catatan, ...prev.journal]),
+        }));
+        const newlyUnlocked = PASKAL_ACHIEVEMENTS.filter((a) =>
+          result.newlyUnlockedAchievementIds.includes(a.id)
+        );
+        setStampModal({
+          destinationId,
+          stamp: saved.cap,
+          unlockedAchievements: newlyUnlocked,
+        });
+      } catch (err) {
+        reportError(err);
+        if (err instanceof ApiError && err.status === 409) void reload();
+      } finally {
+        stampInFlight.current = false;
+      }
     },
-    [state, setState]
+    [state, setData, reportError, reload]
   );
 
   const handleUpdateProfile = useCallback(
-    (nextProfile: Partial<UserProfile>) => {
-      setState((prev) => ({
-        ...prev,
-        profile: { ...prev.profile, ...nextProfile },
-      }));
+    async (nextProfile: Partial<UserProfile>) => {
+      try {
+        const { pengguna: updated } = await api.auth.ubahProfil({
+          nama: nextProfile.name ?? pengguna.nama,
+          kotaAsal: nextProfile.originCity ?? pengguna.kotaAsal,
+        });
+        onPenggunaChange(updated);
+      } catch (err) {
+        reportError(err);
+        throw err;
+      }
     },
-    [setState]
+    [pengguna, onPenggunaChange, reportError]
   );
 
   const handleUpdateSettings = useCallback(
     (nextSettings: Partial<AppSettings>) => {
-      setState((prev) => ({
-        ...prev,
-        settings: { ...prev.settings, ...nextSettings },
-      }));
+      setSettings((prev) => ({ ...DEFAULT_SETTINGS, ...prev, ...nextSettings }));
     },
-    [setState]
+    [setSettings]
+  );
+
+  const handleToggleFavorite = useCallback(
+    async (destinationId: string) => {
+      const wasFavorite = data.favoriteIds.includes(destinationId);
+      const apply = (fav: boolean) =>
+        setData((prev) => ({
+          ...prev,
+          favoriteIds: fav
+            ? [...prev.favoriteIds.filter((id) => id !== destinationId), destinationId]
+            : prev.favoriteIds.filter((id) => id !== destinationId),
+        }));
+      apply(!wasFavorite); // langsung berubah di layar, lalu disimpan ke server
+      try {
+        if (wasFavorite) await api.favorit.hapus(destinationId);
+        else await api.favorit.tambah(destinationId);
+      } catch (err) {
+        apply(wasFavorite);
+        reportError(err);
+      }
+    },
+    [data.favoriteIds, setData, reportError]
   );
 
   const handleCreateJournalEntry = useCallback(
-    (input: JournalEntryInput) => setState((prev) => createJournalEntry(prev, input).nextState),
-    [setState]
+    async (input: JournalEntryInput) => {
+      try {
+        const { catatan } = await api.catatan.tambah(input);
+        setData((prev) => ({ ...prev, journal: sortJournal([catatan, ...prev.journal]) }));
+      } catch (err) {
+        if (err instanceof ApiError && err.status === 401) onSessionExpired();
+        throw err;
+      }
+    },
+    [setData, onSessionExpired]
   );
 
   const handleUpdateJournalEntry = useCallback(
-    (entryId: string, input: JournalEntryInput) =>
-      setState((prev) => updateJournalEntry(prev, entryId, input)),
-    [setState]
+    async (entryId: string, input: JournalEntryInput) => {
+      try {
+        const { catatan } = await api.catatan.ubah(entryId, input);
+        setData((prev) => ({
+          ...prev,
+          journal: sortJournal(prev.journal.map((e) => (e.id === entryId ? catatan : e))),
+        }));
+      } catch (err) {
+        if (err instanceof ApiError && err.status === 401) onSessionExpired();
+        throw err;
+      }
+    },
+    [setData, onSessionExpired]
   );
 
   const handleDeleteJournalEntry = useCallback(
-    (entryId: string) => setState((prev) => deleteJournalEntry(prev, entryId)),
-    [setState]
+    async (entryId: string) => {
+      try {
+        await api.catatan.hapus(entryId);
+        setData((prev) => ({ ...prev, journal: prev.journal.filter((e) => e.id !== entryId) }));
+      } catch (err) {
+        if (err instanceof ApiError && err.status === 401) onSessionExpired();
+        throw err;
+      }
+    },
+    [setData, onSessionExpired]
   );
 
   const handleWriteJournalFor = useCallback(
@@ -130,10 +255,17 @@ export default function App() {
     [navigateTo]
   );
 
-  const handleResetAllData = useCallback(() => {
-    setState(createInitialPasKalState(state.settings.reduceMotion));
-    setStampModal(null);
-  }, [setState, state.settings.reduceMotion]);
+  const handleResetAllData = useCallback(async () => {
+    try {
+      await Promise.all([api.cap.hapusSemua(), api.catatan.hapusSemua(), api.favorit.hapusSemua()]);
+      setData({ stamps: [], journal: [], favoriteIds: [] });
+      setStampModal(null);
+      showNotice('Semua cap, catatan, dan favorit sudah dihapus.');
+    } catch (err) {
+      reportError(err);
+      void reload();
+    }
+  }, [setData, showNotice, reportError, reload]);
 
   const activeDestination = useMemo(
     () =>
@@ -161,6 +293,23 @@ export default function App() {
       />
 
       <main className="min-h-[calc(100vh-3.5rem)]">
+        {dataStatus !== 'ready' ? (
+          <div className="mx-auto flex max-w-md flex-col items-center px-6 py-24 text-center">
+            {dataStatus === 'loading' ? (
+              <p role="status" className="text-sm text-[#6B7280]">
+                Mengambil isi paspormu…
+              </p>
+            ) : (
+              <div className="card-smooth w-full p-6">
+                <p className="font-bold text-[#14161C]">Paspor belum bisa dimuat</p>
+                <p className="mt-2 text-sm text-[#6B7280]">{dataError}</p>
+                <button type="button" onClick={() => void reload()} className="pill-btn pill-btn-primary mt-5">
+                  Coba Lagi
+                </button>
+              </div>
+            )}
+          </div>
+        ) : (
         <PageTransition routeKey={`${route}-${selectedDestinationId}`} reduceMotion={effectiveReduceMotion}>
           {route === 'passport' && (
             <HomePage
@@ -173,6 +322,8 @@ export default function App() {
               onGoToExplore={() => navigateTo('explore')}
               onSelectDestination={handleSelectDestination}
               onNavigate={navigateTo}
+              favoriteIds={data.favoriteIds}
+              onToggleFavorite={handleToggleFavorite}
             />
           )}
 
@@ -203,6 +354,8 @@ export default function App() {
               onGoToPassport={() => navigateTo('passport')}
               journalCount={state.journal.filter((e) => e.destinationId === activeDestination.id).length}
               onWriteJournal={() => handleWriteJournalFor(activeDestination.id)}
+              isFavorite={data.favoriteIds.includes(activeDestination.id)}
+              onToggleFavorite={() => handleToggleFavorite(activeDestination.id)}
             />
           )}
 
@@ -239,10 +392,22 @@ export default function App() {
               onUpdateProfile={handleUpdateProfile}
               onUpdateSettings={handleUpdateSettings}
               onResetAllData={handleResetAllData}
+              email={pengguna.email}
+              onLogout={onLogout}
             />
           )}
         </PageTransition>
+        )}
       </main>
+
+      {notice && (
+        <div
+          role="alert"
+          className="fixed inset-x-4 bottom-24 z-[60] mx-auto max-w-md rounded-2xl bg-[#14161C] px-4 py-3 text-center text-sm font-medium text-white shadow-lg md:bottom-8"
+        >
+          {notice}
+        </div>
+      )}
 
       <BottomNavigation currentRoute={route} onNavigate={navigateTo} />
 

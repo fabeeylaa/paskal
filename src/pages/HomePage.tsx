@@ -1,5 +1,4 @@
 import { useMemo, useRef, useState } from 'react';
-import { useLocalStorage } from '../hooks/useLocalStorage';
 import { Achievement, AppRoute, CollectedStamp, Destination, UserProfile } from '../types/paskal';
 import { PASSPORT_TOTAL_SPREADS, formatIndonesianDate } from '../utils/stampHelpers';
 import { PassportScene } from '../components/Passport/PassportScene';
@@ -26,12 +25,13 @@ interface HomePageProps {
   onGoToExplore: () => void;
   onSelectDestination: (destinationId: string) => void;
   onNavigate: (route: AppRoute) => void;
+  /** Id tempat favorit (tersimpan di database) */
+  favoriteIds: string[];
+  onToggleFavorite: (destinationId: string) => void;
 }
 
 const HOME_CATEGORIES = ['Semua', 'Sejarah', 'Kuliner', 'Belanja', 'Budaya', 'Taman'] as const;
 type HomeCategory = (typeof HOME_CATEGORIES)[number];
-
-export const FAVORITES_STORAGE_KEY = 'paskal-favorites';
 
 const SPREAD_LABELS = [
   'Halaman 1–2 · Identitas & Batavia',
@@ -49,11 +49,12 @@ export function HomePage({
   onGoToExplore,
   onSelectDestination,
   onNavigate,
+  favoriteIds,
+  onToggleFavorite,
 }: HomePageProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [activeCategory, setActiveCategory] = useState<HomeCategory>('Semua');
   const [searchQuery, setSearchQuery] = useState('');
-  const [favoriteIds, setFavoriteIds] = useLocalStorage<string[]>(FAVORITES_STORAGE_KEY, []);
   const destinationsSectionRef = useRef<HTMLElement>(null);
 
   const isFiltering = activeCategory !== 'Semua' || searchQuery.trim() !== '';
@@ -73,13 +74,7 @@ export function HomePage({
     destinationsSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
-  const toggleFavorite = (destinationId: string) => {
-    setFavoriteIds((prev) =>
-      prev.includes(destinationId)
-        ? prev.filter((id) => id !== destinationId)
-        : [...prev, destinationId]
-    );
-  };
+  const toggleFavorite = onToggleFavorite;
   const [spreadIndex, setSpreadIndex] = useState(0);
 
   const visibleDestinations = isOpen

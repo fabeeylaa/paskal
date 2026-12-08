@@ -1,6 +1,4 @@
 import { CollectedStamp, Destination } from '../types/paskal';
-import { useLocalStorage } from '../hooks/useLocalStorage';
-import { FAVORITES_STORAGE_KEY } from './HomePage';
 import { GeolocationCoords, GeolocationStatus } from '../hooks/useGeolocation';
 import {
   calculateDistanceMeters,
@@ -34,6 +32,8 @@ interface DestinationDetailPageProps {
   onGoToPassport: () => void;
   journalCount: number;
   onWriteJournal: () => void;
+  isFavorite: boolean;
+  onToggleFavorite: () => void;
 }
 
 export function DestinationDetailPage({
@@ -50,6 +50,8 @@ export function DestinationDetailPage({
   onGoToPassport,
   journalCount,
   onWriteJournal,
+  isFavorite,
+  onToggleFavorite,
 }: DestinationDetailPageProps) {
   const distanceMeters = userCoords
     ? calculateDistanceMeters(
@@ -78,14 +80,7 @@ export function DestinationDetailPage({
     ? 'Cek Lokasi Saya'
     : 'Dekati Lokasi';
 
-  const [favoriteIds, setFavoriteIds] = useLocalStorage<string[]>(FAVORITES_STORAGE_KEY, []);
-  const isFavorite = favoriteIds.includes(destination.id);
-  const toggleFavorite = () =>
-    setFavoriteIds((prev) =>
-      prev.includes(destination.id)
-        ? prev.filter((id) => id !== destination.id)
-        : [...prev, destination.id]
-    );
+  const toggleFavorite = onToggleFavorite;
 
   const { lat, lng } = destination.coordinates;
   const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
